@@ -13,3 +13,133 @@
 - 首页展示的项目名称：gzk
 
 大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第二次）
+
+提示词全文：
+
+（上传截图：database.html 使用默认 root/root 测试连接，返回“Access denied for user 'root'@'localhost'”，未附带文字说明）
+
+处理方式：保留默认 root/root，新增“使用项目配置”按钮，由后端读取 backend/.env 中的项目数据库账号完成连接测试。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第三次）
+
+提示词全文：
+
+（上传截图：database.html 表单区域，用户名 root、密码已填）帮我把这个位置直接都变成项目配置
+
+处理方式：页面加载时调用 GET /api/database/config 自动填入项目数据库配置（用户名、主机、端口、数据库名），密码留空由后端从 backend/.env 读取；移除“使用项目配置”按钮，重置按钮改为“重置为项目配置”。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第四次）
+
+提示词全文：
+
+我需要真正的连通
+
+处理方式：改为严格按表单凭据连接——/api/database/config 返回完整配置（含密码）并在页面加载时填入表单，/api/database/test 不再回退 backend/.env，也不再保留 gaoUseProject 模式；输入错误密码即返回真实失败提示。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第五次）
+
+提示词全文：
+
+第一个文件为项目指导书第二文件为我的框架，https://github.com/123aw991/gzk123 这个是我的 GitHub 网址，curl --request POST --url https://api.siliconflow.cn/v1/chat/completions -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_API_KEY" -d '{"model":"deepseek-ai/DeepSeek-V4-Flash","messages":[{"role":"system","content":"You are a helpful assistant."},{"role":"user","content":"Hello, please introduce yourself."}]}' 这个是我的 API 现在交给你来帮我生成
+
+产出与修改：按指导书 20 项评分标准与《网易云音乐平台（移动端）》框架文档，确定移动端方案（9 前台页 + 5 后台页）、路径 A（Express + MySQL）、4 张业务表、20+ 接口、LLM 场景歌单与 Jaccard 协同过滤；LLM 密钥改为后端 .env 注入，未配置时本地关键词兜底。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第六次）
+
+提示词全文：
+
+先建库建表并插入真实业务测试数据，表名与字段都要 gao_ 前缀，测试数据要能支撑推荐算法与 LLM 匹配
+
+产出与修改：生成 backend/sql/gao_init.sql，建立 gao_playlist、gao_song、gao_user、gao_like 四表，插入歌单 10、歌曲 42、用户 15、收藏 107 条；密码使用 scrypt 加盐哈希（salt:hash），收藏按流派分簇以保证 Jaccard 有区分度；歌曲按场景标签划分归属，避免空歌单。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第七次）
+
+提示词全文：
+
+按 RESTful + MVC 写后端接口：歌曲列表/详情/搜索、歌单、登录注册验证码、收藏、推荐、LLM、后台统计与三实体 CRUD
+
+产出与修改：新增 config/utils/middleware/models/controllers/routes 分层共 17 个文件；统一响应 {code,msg,data}；HMAC-SHA256 token（Bearer）；图形验证码服务端内存 2 分钟过期并返回 SVG；管理接口统一 gaoAdminAuth 拦截，未登录返回 code=401。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第八次）
+
+提示词全文：
+
+写前台首页、列表页、详情页，移动端风格参考网易云，列表和详情必须由接口数据驱动，详情按 URL 参数 id 加载
+
+产出与修改：index.html 采用 4 张轮播（自动播放 + 指示点）+ 横向歌单卡片 + 每日推荐 + canvas 波形动画；list.html 做 Tab 分类与分页，并兼容 ?playlist= 歌单详情模式；detail.html 用 URLSearchParams 取 id，展示封面大图、标签、歌词与相关推荐。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第九次）
+
+提示词全文：
+
+登录注册页要表单校验、图形验证码、登录态保持，密码加密存储也要体现出来，普通用户和管理员都要能登录
+
+产出与修改：login.html 增加 SVG 图形验证码（点击刷新）与正则校验；register.html 校验用户名 4~16 位、密码字母+数字、两次一致；token 与用户信息写 localStorage，刷新保持登录；管理员角色登录后跳转后台仪表盘。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第十次）
+
+提示词全文：
+
+个人中心要有我的收藏和相似品味推荐，推荐算法要能解释相似度，用 Jaccard
+
+产出与修改：profile.html 渲染用户信息卡、收藏统计、收藏列表；服务端 /api/recommend/similar 按 |A∩B|/|A∪B| 计算相似度，取 Top3 相似用户做加权投票，返回 Top8 歌曲与"重合 x%"的可解释文案；收藏为空时回退热门歌曲。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第十一次）
+
+提示词全文：
+
+AI 歌单生成页要能真的工作，调用 SiliconFlow 的大模型解析自然语言，没密钥也不能白屏，要有兜底
+
+产出与修改：ai-playlist.html 实现示例词、loading 态、标签展示、结果淡入动画；后端 /api/llm/playlist 使用 system prompt 强约束 JSON 输出，解析失败或未配置 key 时用本地关键词规则兜底，返回 source=llm/fallback；密钥只放在 backend/.env。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第十二次）
+
+提示词全文：
+
+后台要仪表盘加歌曲、歌单、用户三个实体的增删改查、搜索、分页，图表必须来自接口真实数据
+
+产出与修改：后台 5 页（admin-login、dashboard、song、playlist、user），侧边栏统一鉴权拦截；dashboard 用本地 echarts.min.js 绘制流派柱状图、近 7 天注册折线图、收藏 Top6 横向柱状图、语言饼图；三实体页面均含搜索框、分页组件与弹窗表单。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第十三次）
+
+提示词全文：
+
+图片、图标、字体和 echarts 全部放本地，不许 CDN，样式统一到一个 css 文件，类名都要 gao_ 前缀
+
+产出与修改：生成 10 张 SVG 封面、4 张轮播横幅、头像与 logo，图标做成 SVG 雪碧图（页面通过 use 引用，替代 iconfont）；安装 echarts 并复制 dist 到 frontend/js/vendor；全站唯一外部样式 frontend/css/gaozikuo.css。
+
+大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第十四次）
+
+提示词全文：
+
+帮我做完整自测：接口、页面、未登录拦截、图表数据来源，再把接口文档、数据库文档、readme 补齐
+
+产出与修改：用 curl 验证全部接口（含 CRUD 与 401 拦截），用浏览器逐页验证首页、详情、AI 歌单、搜索、登录收藏、后台仪表盘；补齐 gao_interface.md、gao_database.md、readme.md 与提示词记录；按功能分阶段执行 git 提交。
+
+大模型名称：DeepSeek-V4.1-Flash
