@@ -1,0 +1,96 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐后台 · 歌单管理</title>
+  <link rel="icon" href="../images/gao_logo.svg">
+  <link rel="stylesheet" href="../css/gaozikuo.css">
+</head>
+<body>
+  <div class="gao_admin_body">
+    <aside class="gao_admin_sidebar" id="gao_admin_sidebar"></aside>
+
+    <main class="gao_admin_main">
+      <div class="gao_admin_topbar">
+        <div>
+          <h1 class="gao_admin_title">歌单管理</h1>
+          <div class="gao_admin_title_sub">前台首页横滑与分类页的数据来源</div>
+        </div>
+        <button class="gao_btn gao_btn_primary gao_btn_small" id="gao_add_btn" type="button">+ 新增歌单</button>
+      </div>
+
+      <div class="gao_admin_card">
+        <div class="gao_toolbar">
+          <input class="gao_input" id="gao_kw" type="text" placeholder="搜索歌单名 / 分类">
+          <button class="gao_btn gao_btn_primary gao_btn_small" id="gao_search_btn" type="button">搜索</button>
+          <button class="gao_btn gao_btn_gray gao_btn_small" id="gao_reset_btn" type="button">重置</button>
+        </div>
+
+        <div class="gao_table_wrap">
+          <table class="gao_table">
+            <thead>
+              <tr>
+                <th>ID</th><th>封面</th><th>歌单名</th><th>分类</th><th>歌曲数</th>
+                <th>播放量</th><th>描述</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="gao_tbody"></tbody>
+          </table>
+        </div>
+        <div class="gao_pagination" id="gao_pager"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="gao_modal_mask" id="gao_modal">
+    <div class="gao_modal">
+      <div class="gao_modal_head">
+        <div class="gao_modal_title" id="gao_modal_title">新增歌单</div>
+        <button class="gao_modal_close" id="gao_modal_close" type="button" aria-label="关闭">
+          <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-close"></use></svg>
+        </button>
+      </div>
+      <form class="gao_form" id="gao_form" novalidate>
+        <div class="gao_form_grid">
+          <div class="gao_field"><label class="gao_label" for="gao_f_name">歌单名</label><input class="gao_input" id="gao_f_name" type="text"></div>
+          <div class="gao_field"><label class="gao_label" for="gao_f_category">分类</label>
+            <select class="gao_select" id="gao_f_category">
+              <option>流行</option><option>民谣</option><option>说唱</option><option>电子</option>
+              <option>古风</option><option>摇滚</option><option>爵士</option>
+              <option>深夜</option><option>通勤</option><option>学习</option>
+            </select>
+          </div>
+          <div class="gao_field"><label class="gao_label" for="gao_f_playcount">播放量</label><input class="gao_input" id="gao_f_playcount" type="number" min="0"></div>
+          <div class="gao_field"><label class="gao_label" for="gao_f_cover">封面</label>
+            <select class="gao_select" id="gao_f_cover">
+              <option value="images/gao_cover_pop.svg">流行封面</option>
+              <option value="images/gao_cover_folk.svg">民谣封面</option>
+              <option value="images/gao_cover_rap.svg">说唱封面</option>
+              <option value="images/gao_cover_edm.svg">电子封面</option>
+              <option value="images/gao_cover_guofeng.svg">古风封面</option>
+              <option value="images/gao_cover_rock.svg">摇滚封面</option>
+              <option value="images/gao_cover_jazz.svg">爵士封面</option>
+              <option value="images/gao_cover_night.svg">深夜封面</option>
+              <option value="images/gao_cover_commute.svg">通勤封面</option>
+              <option value="images/gao_cover_study.svg">学习封面</option>
+            </select>
+          </div>
+          <div class="gao_field gao_field_full"><label class="gao_label" for="gao_f_desc">歌单描述</label>
+            <textarea class="gao_textarea" id="gao_f_desc" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="gao_inline_actions">
+          <button class="gao_btn gao_btn_gray gao_btn_small" id="gao_cancel" type="button">取消</button>
+          <button class="gao_btn gao_btn_primary gao_btn_small" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/gao_common.js"></script>
+  <script src="../js/gao_admin_common.js"></script>
+  <script src="../js/gao_admin_playlist.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐后台 · 数据仪表盘</title>
+  <link rel="icon" href="../images/gao_logo.svg">
+  <link rel="stylesheet" href="../css/gaozikuo.css">
+</head>
+<body>
+  <div class="gao_admin_body">
+    <aside class="gao_admin_sidebar" id="gao_admin_sidebar"></aside>
+
+    <main class="gao_admin_main">
+      <div class="gao_admin_topbar">
+        <div>
+          <h1 class="gao_admin_title">数据仪表盘</h1>
+          <div class="gao_admin_title_sub">图表数据全部来自 GET /api/admin/stat/overview</div>
+        </div>
+        <button class="gao_btn gao_btn_gray gao_btn_small" id="gao_refresh" type="button">刷新数据</button>
+      </div>
+
+      <div class="gao_admin_stats" id="gao_stats"></div>
+
+      <div class="gao_chart_row">
+        <div class="gao_admin_card">
+          <div class="gao_about_title">各流派歌曲数量</div>
+          <div class="gao_chart" id="gao_chart_genre"></div>
+        </div>
+        <div class="gao_admin_card">
+          <div class="gao_about_title">近 7 天用户注册趋势</div>
+          <div class="gao_chart" id="gao_chart_week"></div>
+        </div>
+      </div>
+
+      <div class="gao_chart_row">
+        <div class="gao_admin_card">
+          <div class="gao_about_title">收藏数 Top 6 歌曲</div>
+          <div class="gao_chart" id="gao_chart_top"></div>
+        </div>
+        <div class="gao_admin_card">
+          <div class="gao_about_title">歌曲语言分布</div>
+          <div class="gao_chart" id="gao_chart_language"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/vendor/echarts.min.js"></script>
+  <script src="../js/gao_common.js"></script>
+  <script src="../js/gao_admin_common.js"></script>
+  <script src="../js/gao_dashboard.js"></script>
+</body>
+</html>

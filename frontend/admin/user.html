@@ -1,0 +1,78 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐后台 · 用户管理</title>
+  <link rel="icon" href="../images/gao_logo.svg">
+  <link rel="stylesheet" href="../css/gaozikuo.css">
+</head>
+<body>
+  <div class="gao_admin_body">
+    <aside class="gao_admin_sidebar" id="gao_admin_sidebar"></aside>
+
+    <main class="gao_admin_main">
+      <div class="gao_admin_topbar">
+        <div>
+          <h1 class="gao_admin_title">用户管理</h1>
+          <div class="gao_admin_title_sub">密码使用 scrypt 加盐哈希存储，界面不展示明文</div>
+        </div>
+        <button class="gao_btn gao_btn_primary gao_btn_small" id="gao_add_btn" type="button">+ 新增用户</button>
+      </div>
+
+      <div class="gao_admin_card">
+        <div class="gao_toolbar">
+          <input class="gao_input" id="gao_kw" type="text" placeholder="搜索用户名 / 昵称 / 角色">
+          <button class="gao_btn gao_btn_primary gao_btn_small" id="gao_search_btn" type="button">搜索</button>
+          <button class="gao_btn gao_btn_gray gao_btn_small" id="gao_reset_btn" type="button">重置</button>
+        </div>
+
+        <div class="gao_table_wrap">
+          <table class="gao_table">
+            <thead>
+              <tr>
+                <th>ID</th><th>头像</th><th>用户名</th><th>昵称</th><th>角色</th>
+                <th>收藏数</th><th>注册时间</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="gao_tbody"></tbody>
+          </table>
+        </div>
+        <div class="gao_pagination" id="gao_pager"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="gao_modal_mask" id="gao_modal">
+    <div class="gao_modal">
+      <div class="gao_modal_head">
+        <div class="gao_modal_title" id="gao_modal_title">新增用户</div>
+        <button class="gao_modal_close" id="gao_modal_close" type="button" aria-label="关闭">
+          <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-close"></use></svg>
+        </button>
+      </div>
+      <form class="gao_form" id="gao_form" novalidate>
+        <div class="gao_form_grid">
+          <div class="gao_field"><label class="gao_label" for="gao_f_username">用户名</label><input class="gao_input" id="gao_f_username" type="text" placeholder="4~16 位字母、数字或下划线"></div>
+          <div class="gao_field"><label class="gao_label" for="gao_f_nickname">昵称</label><input class="gao_input" id="gao_f_nickname" type="text"></div>
+          <div class="gao_field"><label class="gao_label" for="gao_f_role">角色</label>
+            <select class="gao_select" id="gao_f_role"><option value="user">普通用户</option><option value="admin">管理员</option></select>
+          </div>
+          <div class="gao_field"><label class="gao_label" for="gao_f_password">密码</label>
+            <input class="gao_input" id="gao_f_password" type="text" placeholder="新增必填，编辑时留空表示不修改">
+          </div>
+        </div>
+        <div class="gao_inline_actions">
+          <button class="gao_btn gao_btn_gray gao_btn_small" id="gao_cancel" type="button">取消</button>
+          <button class="gao_btn gao_btn_primary gao_btn_small" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/gao_common.js"></script>
+  <script src="../js/gao_admin_common.js"></script>
+  <script src="../js/gao_admin_user.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐 · 后台登录</title>
+  <link rel="icon" href="../images/gao_logo.svg">
+  <link rel="stylesheet" href="../css/gaozikuo.css">
+</head>
+<body>
+  <div class="gao_app gao_auth_page">
+    <div class="gao_auth_brand">
+      <img src="../images/gao_logo.svg" alt="云音乐 logo">
+      <div>
+        <div class="gao_auth_brand_title">云音乐后台</div>
+        <div class="gao_auth_brand_sub">ADMIN CONSOLE · 仅管理员可进入</div>
+      </div>
+    </div>
+
+    <section class="gao_auth_card">
+      <h1 class="gao_auth_title">管理员登录</h1>
+      <p class="gao_auth_tip">登录态保存 token，管理接口统一校验 role=admin</p>
+
+      <form class="gao_form" id="gao_admin_login_form" novalidate>
+        <div class="gao_field">
+          <label class="gao_label" for="gao_username">管理员账号</label>
+          <input class="gao_input" id="gao_username" type="text" placeholder="请输入管理员账号">
+          <span class="gao_error" id="gao_error_username"></span>
+        </div>
+        <div class="gao_field">
+          <label class="gao_label" for="gao_password">密码</label>
+          <input class="gao_input" id="gao_password" type="password" placeholder="请输入密码">
+          <span class="gao_error" id="gao_error_password"></span>
+        </div>
+        <div class="gao_field">
+          <label class="gao_label" for="gao_captcha">图形验证码</label>
+          <div class="gao_captcha_row">
+            <input class="gao_input" id="gao_captcha" type="text" maxlength="4" placeholder="输入 4 位验证码">
+            <div class="gao_captcha_img" id="gao_captcha_box" title="点击刷新"></div>
+          </div>
+          <span class="gao_error" id="gao_error_captcha"></span>
+        </div>
+        <button class="gao_btn gao_btn_primary gao_btn_block" id="gao_admin_login_submit" type="submit">登录后台</button>
+        <p class="gao_hint">演示管理员：admin / admin123</p>
+      </form>
+
+      <div class="gao_auth_link"><a href="../index.html">返回前台首页</a></div>
+    </section>
+
+    <div class="gao_auth_footer">
+      <p>高梓括 · 24001011019 · 高级网页设计I 三级项目</p>
+    </div>
+  </div>
+
+  <script src="../js/gao_common.js"></script>
+  <script src="../js/gao_admin_login.js"></script>
+</body>
+</html>
