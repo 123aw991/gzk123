@@ -1,0 +1,58 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐 · 分类列表</title>
+  <link rel="icon" href="images/gao_logo.svg">
+  <link rel="stylesheet" href="css/gaozikuo.css">
+</head>
+<body data-gao-page="list">
+  <div class="gao_app">
+    <header class="gao_header">
+      <a class="gao_header_action" href="index.html" aria-label="返回首页">
+        <svg class="gao_icon gao_icon_lg" aria-hidden="true"><use href="#gao-icon-back"></use></svg>
+      </a>
+      <h1 class="gao_brand" style="font-size:16px;">歌单分类</h1>
+      <a class="gao_search_entry" href="search.html">
+        <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-search"></use></svg>
+        <span>搜索</span>
+      </a>
+    </header>
+
+    <main class="gao_main">
+      <div class="gao_tabs" id="gao_tabs"></div>
+      <div id="gao_playlist_head"></div>
+
+      <div class="gao_song_list" id="gao_list">
+        <div class="gao_loading"><span class="gao_spinner"></span>正在加载歌曲…</div>
+      </div>
+      <div class="gao_pagination" id="gao_pager"></div>
+    </main>
+
+    <footer class="gao_footer">
+      <p>列表数据来自 GET /api/song/list，支持分类筛选与分页</p>
+      <p><a href="index.html">返回首页</a> · <a href="about.html">关于项目</a></p>
+    </footer>
+  </div>
+
+  <nav class="gao_tabbar">
+    <a class="gao_tab" data-gao-tab="index" href="index.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-home"></use></svg><span>首页</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="list" href="list.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-list"></use></svg><span>分类</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="ai" href="ai-playlist.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg><span>AI 歌单</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="profile" href="profile.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-user"></use></svg><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/gao_common.js"></script>
+  <script src="js/gao_list.js"></script>
+</body>
+</html>

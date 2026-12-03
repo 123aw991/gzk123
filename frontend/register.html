@@ -1,0 +1,65 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐 · 注册</title>
+  <link rel="icon" href="images/gao_logo.svg">
+  <link rel="stylesheet" href="css/gaozikuo.css">
+</head>
+<body>
+  <div class="gao_app gao_auth_page">
+    <div class="gao_auth_brand">
+      <img src="images/gao_logo.svg" alt="云音乐 logo">
+      <div>
+        <div class="gao_auth_brand_title">云音乐</div>
+        <div class="gao_auth_brand_sub">GAO MUSIC · 移动端音乐平台</div>
+      </div>
+    </div>
+
+    <section class="gao_auth_card">
+      <h1 class="gao_auth_title">注册新账号</h1>
+      <p class="gao_auth_tip">密码使用 scrypt 加盐哈希存储，服务端不保存明文</p>
+
+      <form class="gao_form" id="gao_register_form" novalidate>
+        <div class="gao_field" id="gao_field_username">
+          <label class="gao_label" for="gao_username">用户名</label>
+          <input class="gao_input" id="gao_username" type="text" placeholder="4~16 位字母、数字或下划线" autocomplete="username">
+          <span class="gao_error" id="gao_error_username"></span>
+        </div>
+
+        <div class="gao_field" id="gao_field_nickname">
+          <label class="gao_label" for="gao_nickname">昵称（可选）</label>
+          <input class="gao_input" id="gao_nickname" type="text" placeholder="展示在个人中心，最多 20 个字">
+          <span class="gao_error" id="gao_error_nickname"></span>
+        </div>
+
+        <div class="gao_field" id="gao_field_password">
+          <label class="gao_label" for="gao_password">密码</label>
+          <input class="gao_input" id="gao_password" type="password" placeholder="6~20 位，需同时包含字母与数字" autocomplete="new-password">
+          <span class="gao_error" id="gao_error_password"></span>
+        </div>
+
+        <div class="gao_field" id="gao_field_confirm">
+          <label class="gao_label" for="gao_confirm">确认密码</label>
+          <input class="gao_input" id="gao_confirm" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+          <span class="gao_error" id="gao_error_confirm"></span>
+        </div>
+
+        <button class="gao_btn gao_btn_primary gao_btn_block" id="gao_register_submit" type="submit">注册</button>
+      </form>
+
+      <div class="gao_auth_link">已有账号？<a href="login.html">去登录</a></div>
+    </section>
+
+    <div class="gao_auth_footer">
+      <p>高梓括 · 24001011019 · 高级网页设计I 三级项目</p>
+      <p><a href="index.html" style="color:rgba(255,255,255,0.75);">返回首页</a></p>
+    </div>
+  </div>
+
+  <script src="js/gao_common.js"></script>
+  <script src="js/gao_register.js"></script>
+</body>
+</html>

@@ -4,58 +4,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>gzk · 数据库连接测试</title>
-  <link rel="stylesheet" href="css/gao_style.css">
+  <title>云音乐 · 数据库连接测试</title>
+  <link rel="icon" href="images/gao_logo.svg">
+  <link rel="stylesheet" href="css/gaozikuo.css">
 </head>
-<body>
-  <canvas id="gao_canvas"></canvas>
+<body data-gao-page="database">
+  <div class="gao_app">
+    <header class="gao_header">
+      <a class="gao_header_action" href="about.html" aria-label="返回">
+        <svg class="gao_icon gao_icon_lg" aria-hidden="true"><use href="#gao-icon-back"></use></svg>
+      </a>
+      <h1 class="gao_brand" style="font-size:16px;">数据库连接测试</h1>
+    </header>
 
-  <main class="gao_page gao_db_page">
-    <a class="gao_back" href="index.html">← 返回首页</a>
-
-    <section class="gao_panel gao_fade_up">
-      <h1 class="gao_panel_title">数据库连接测试</h1>
-      <p class="gao_panel_desc">输入 MySQL 用户名与密码，点击“测试连接”验证数据库是否可用。默认用户名 root，密码 root。</p>
-
-      <form class="gao_form" id="gao_db_form" autocomplete="off">
-        <div class="gao_field">
-          <label class="gao_label" for="gao_user">用户名</label>
-          <input class="gao_input" id="gao_user" name="gaoUser" type="text" value="root" placeholder="请输入数据库用户名">
-        </div>
-
-        <div class="gao_field">
-          <label class="gao_label" for="gao_password">密码</label>
-          <input class="gao_input" id="gao_password" name="gaoPassword" type="password" value="root" placeholder="请输入数据库密码">
-        </div>
-
-        <div class="gao_form_row">
+    <main class="gao_main">
+      <section class="gao_about_card gao_fade_up">
+        <div class="gao_about_title">真实连接 MySQL</div>
+        <p class="gao_about_text">
+          表单已预填 backend/.env 中的项目数据库配置，点击“测试连接”即用表单里的账号密码真实连接 MySQL 实例；
+          修改任意一项即可看到失败提示。
+        </p>
+        <form class="gao_form" id="gao_db_form" autocomplete="off" style="margin-top:12px;">
           <div class="gao_field">
-            <label class="gao_label" for="gao_host">主机</label>
-            <input class="gao_input" id="gao_host" name="gaoHost" type="text" value="127.0.0.1">
+            <label class="gao_label" for="gao_db_user">用户名</label>
+            <input class="gao_input" id="gao_db_user" type="text" placeholder="正在读取项目配置…">
           </div>
           <div class="gao_field">
-            <label class="gao_label" for="gao_port">端口</label>
-            <input class="gao_input" id="gao_port" name="gaoPort" type="number" value="3306">
+            <label class="gao_label" for="gao_db_password">密码</label>
+            <input class="gao_input" id="gao_db_password" type="password" placeholder="请输入数据库密码">
           </div>
-        </div>
+          <div class="gao_field">
+            <label class="gao_label" for="gao_db_host">主机</label>
+            <input class="gao_input" id="gao_db_host" type="text" placeholder="正在读取项目配置…">
+          </div>
+          <div class="gao_field">
+            <label class="gao_label" for="gao_db_port">端口</label>
+            <input class="gao_input" id="gao_db_port" type="number" placeholder="3306">
+          </div>
+          <div class="gao_field">
+            <label class="gao_label" for="gao_db_name">数据库名（可选）</label>
+            <input class="gao_input" id="gao_db_name" type="text" placeholder="正在读取项目配置…">
+          </div>
+          <div class="gao_field">
+            <button class="gao_btn gao_btn_primary gao_btn_block" id="gao_db_submit" type="submit">测试连接</button>
+            <button class="gao_btn gao_btn_ghost gao_btn_block" id="gao_db_reset" type="button">重置为项目配置</button>
+          </div>
+        </form>
+        <div class="gao_hint" id="gao_db_result" style="margin-top:10px;"></div>
+        <p class="gao_hint">测试结果同时输出到浏览器控制台（console.log / console.error）。</p>
+      </section>
+    </main>
 
-        <div class="gao_field">
-          <label class="gao_label" for="gao_database">数据库名（可选）</label>
-          <input class="gao_input" id="gao_database" name="gaoDatabase" type="text" placeholder="留空则只测试服务器连接">
-        </div>
+    <footer class="gao_footer">
+      <p>接口：POST /api/database/test　GET /api/database/config</p>
+      <p><a href="about.html">关于项目</a> · <a href="index.html">返回首页</a></p>
+    </footer>
+  </div>
 
-        <div class="gao_actions">
-          <button class="gao_btn gao_btn_primary" id="gao_submit" type="submit">测试连接</button>
-          <button class="gao_btn gao_btn_ghost" id="gao_reset" type="button">重置</button>
-        </div>
-      </form>
-
-      <div class="gao_result" id="gao_result" role="status"></div>
-      <p class="gao_hint">提示：测试结果同时会输出到浏览器控制台（console.log / console.error）。</p>
-    </section>
-  </main>
-
-  <script src="js/gao_canvas.js"></script>
+  <script src="js/gao_common.js"></script>
   <script src="js/gao_database.js"></script>
 </body>
 </html>

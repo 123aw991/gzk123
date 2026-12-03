@@ -4,48 +4,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>gzk · 全栈项目首页</title>
-  <link rel="stylesheet" href="css/gao_style.css">
+  <title>云音乐 · 发现好音乐</title>
+  <link rel="icon" href="images/gao_logo.svg">
+  <link rel="stylesheet" href="css/gaozikuo.css">
 </head>
-<body>
-  <!-- canvas 背景动画 -->
-  <canvas id="gao_canvas"></canvas>
-
-  <main class="gao_page">
-    <header class="gao_header gao_fade_up">
-      <p class="gao_tag">FULL-STACK PROJECT</p>
-      <h1 class="gao_title">gzk</h1>
-      <p class="gao_subtitle">高梓括 · 24001011019</p>
-      <div class="gao_meta">
-        <span class="gao_meta_item">姓名：高梓括</span>
-        <span class="gao_meta_item">学号：24001011019</span>
-        <span class="gao_meta_item">项目类别：自选</span>
-      </div>
+<body data-gao-page="index">
+  <div class="gao_app">
+    <header class="gao_header">
+      <a class="gao_brand" href="index.html">
+        <img src="images/gao_logo.svg" alt="云音乐 logo">
+        <span>云音乐</span>
+      </a>
+      <a class="gao_search_entry" href="search.html">
+        <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-search"></use></svg>
+        <span>搜索歌曲、歌手、歌单</span>
+      </a>
+      <a class="gao_header_action" href="profile.html" data-gao-user-link aria-label="我的">
+        <svg class="gao_icon gao_icon_lg" aria-hidden="true"><use href="#gao-icon-user"></use></svg>
+      </a>
     </header>
 
-    <section class="gao_nav gao_fade_up" aria-label="页面导航">
-      <h2 class="gao_nav_title">页面导航</h2>
-      <div class="gao_nav_grid">
-        <a class="gao_card" href="index.html">
-          <span class="gao_card_icon">01</span>
-          <h3 class="gao_card_name">首页</h3>
-          <p class="gao_card_desc">canvas 粒子背景动画与项目入口导航</p>
-          <span class="gao_card_link">index.html →</span>
-        </a>
-        <a class="gao_card" href="database.html">
-          <span class="gao_card_icon">02</span>
-          <h3 class="gao_card_name">数据库连接测试</h3>
-          <p class="gao_card_desc">输入用户名与密码，测试 MySQL 数据库连接</p>
-          <span class="gao_card_link">database.html →</span>
-        </a>
-      </div>
-    </section>
+    <main class="gao_main">
+      <canvas id="gao_wave" class="gao_wave" aria-label="音乐波形动画"></canvas>
 
-    <footer class="gao_footer gao_fade_up">
-      <p>高梓括 · 学号 24001011019 · gzk</p>
+      <section class="gao_carousel" id="gao_carousel" aria-label="推荐轮播">
+        <div class="gao_dots" id="gao_dots"></div>
+      </section>
+
+      <section class="gao_section">
+        <div class="gao_section_head">
+          <h2 class="gao_section_title">分类速览</h2>
+          <a class="gao_section_more" href="list.html">全部分类
+            <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="gao_chip_wrap" id="gao_categories"></div>
+      </section>
+
+      <section class="gao_section">
+        <div class="gao_section_head">
+          <h2 class="gao_section_title">推荐歌单</h2>
+          <a class="gao_section_more" href="list.html">更多
+            <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="gao_scroll_x" id="gao_playlists">
+          <div class="gao_loading"><span class="gao_spinner"></span>歌单加载中…</div>
+        </div>
+      </section>
+
+      <section class="gao_section">
+        <div class="gao_section_head">
+          <h2 class="gao_section_title">每日推荐</h2>
+          <span class="gao_section_more">按热度排序</span>
+        </div>
+        <div class="gao_song_list" id="gao_songs">
+          <div class="gao_loading"><span class="gao_spinner"></span>歌曲加载中…</div>
+        </div>
+      </section>
+
+      <section class="gao_section">
+        <a class="gao_ai_entry" href="ai-playlist.html">
+          <div>
+            <div class="gao_ai_entry_title">
+              <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg>
+              AI 场景歌单生成器
+            </div>
+            <div class="gao_ai_entry_desc">用一句话描述你的心情，让 AI 帮你找歌</div>
+          </div>
+          <svg class="gao_icon gao_icon_lg" aria-hidden="true"><use href="#gao-icon-arrow-right"></use></svg>
+        </a>
+      </section>
+    </main>
+
+    <footer class="gao_footer">
+      <p>高梓括 · 24001011019 · 高级网页设计I 三级项目</p>
+      <p>数据来自本地 Node.js + MySQL 接口，资源全部本地化</p>
+      <p><a href="about.html">关于项目</a> · <a href="database.html">数据库测试</a> · <a href="admin/admin-login.html">后台管理</a></p>
     </footer>
-  </main>
+  </div>
 
-  <script src="js/gao_canvas.js"></script>
+  <nav class="gao_tabbar">
+    <a class="gao_tab" data-gao-tab="index" href="index.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-home"></use></svg><span>首页</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="list" href="list.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-list"></use></svg><span>分类</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="ai" href="ai-playlist.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg><span>AI 歌单</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="profile" href="profile.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-user"></use></svg><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/gao_common.js"></script>
+  <script src="js/gao_index.js"></script>
 </body>
 </html>

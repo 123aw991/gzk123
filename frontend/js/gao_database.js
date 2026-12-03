@@ -1,84 +1,64 @@
 /**
- * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 数据库连接测试页逻辑
+ * 文件名：gao_database.js
+ * 功能：读取项目数据库配置、按表单凭据测试 MySQL 连接
+ * 作者：高梓括 | 学号：24001011019 | 日期：2026-12-03
+ * 大模型：DeepSeek-V4.1-Flash
  */
-(function () {
-  var gaoForm = document.getElementById('gao_db_form');
-  var gaoResult = document.getElementById('gao_result');
-  var gaoSubmit = document.getElementById('gao_submit');
-  var gaoReset = document.getElementById('gao_reset');
+function gaoFillConfig(gaoConfig) {
+  document.getElementById('gao_db_user').value = gaoConfig.gaoUser || '';
+  document.getElementById('gao_db_password').value = gaoConfig.gaoPassword || '';
+  document.getElementById('gao_db_host').value = gaoConfig.gaoHost || '127.0.0.1';
+  document.getElementById('gao_db_port').value = gaoConfig.gaoPort || 3306;
+  document.getElementById('gao_db_name').value = gaoConfig.gaoDatabase || '';
+}
 
-  function gaoShowResult(gaoIsSuccess, gaoMessage) {
-    gaoResult.className = 'gao_result gao_result_show ' + (gaoIsSuccess ? 'gao_result_success' : 'gao_result_error');
-    gaoResult.textContent = gaoMessage;
+async function gaoLoadConfig() {
+  const gaoResult = await gaoGet('/api/database/config', { gaoSilent401: true });
+  if (gaoResult.code !== 0) {
+    document.getElementById('gao_db_result').textContent = gaoResult.msg;
+    return;
   }
+  gaoFillConfig(gaoResult.data);
+}
 
-  function gaoCollectParams() {
-    return {
-      gaoUser: document.getElementById('gao_user').value.trim(),
-      gaoPassword: document.getElementById('gao_password').value,
-      gaoHost: document.getElementById('gao_host').value.trim(),
-      gaoPort: Number(document.getElementById('gao_port').value) || 3306,
-      gaoDatabase: document.getElementById('gao_database').value.trim()
-    };
+function gaoShowResult(gaoOkFlag, gaoMsg) {
+  const gaoBox = document.getElementById('gao_db_result');
+  gaoBox.innerHTML = '<strong style="color:' + (gaoOkFlag ? '#2e9e5b' : '#e64545') + ';">' +
+    (gaoOkFlag ? '✔ ' : '✘ ') + gaoEscape(gaoMsg) + '</strong>';
+}
+
+async function gaoSubmitDb(gaoEvent) {
+  gaoEvent.preventDefault();
+  const gaoBtn = document.getElementById('gao_db_submit');
+  gaoBtn.disabled = true;
+  gaoBtn.textContent = '连接中…';
+  document.getElementById('gao_db_result').textContent = '正在连接…';
+
+  const gaoResult = await gaoPost('/api/database/test', {
+    gaoUser: document.getElementById('gao_db_user').value.trim(),
+    gaoPassword: document.getElementById('gao_db_password').value,
+    gaoHost: document.getElementById('gao_db_host').value.trim(),
+    gaoPort: Number(document.getElementById('gao_db_port').value) || 3306,
+    gaoDatabase: document.getElementById('gao_db_name').value.trim()
+  }, { gaoSilent401: true });
+
+  gaoBtn.disabled = false;
+  gaoBtn.textContent = '测试连接';
+
+  if (gaoResult.code === 0) {
+    const gaoData = gaoResult.data;
+    gaoShowResult(true, gaoResult.msg + '：MySQL ' + gaoData.gaoVersion + '，当前库 ' +
+      (gaoData.gaoDatabase || '未指定') + '，耗时 ' + gaoData.gaoCost + 'ms');
+  } else {
+    gaoShowResult(false, gaoResult.msg);
   }
+}
 
-  function gaoTestConnection(gaoEvent) {
-    gaoEvent.preventDefault();
-
-    var gaoParams = gaoCollectParams();
-    if (!gaoParams.gaoUser) {
-      gaoShowResult(false, '请先填写数据库用户名');
-      return;
-    }
-
-    gaoSubmit.disabled = true;
-    gaoShowResult(true, '正在连接数据库，请稍候...');
-
-    fetch('/api/database/test', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(gaoParams)
-    })
-      .then(function (gaoResponse) {
-        return gaoResponse.json();
-      })
-      .then(function (gaoData) {
-        console.log('数据库连接测试响应：', gaoData);
-        if (gaoData.code === 0) {
-          var gaoInfo = gaoData.data || {};
-          gaoShowResult(
-            true,
-            '连接成功\n数据库版本：' + (gaoInfo.gaoVersion || '-') +
-            '\n当前用户：' + (gaoInfo.gaoUser || '-') +
-            '\n当前数据库：' + (gaoInfo.gaoDatabase || '未指定') +
-            '\n服务器地址：' + (gaoInfo.gaoHost || '-') +
-            '\n耗时：' + (gaoInfo.gaoCost || 0) + ' ms'
-          );
-        } else {
-          gaoShowResult(false, '连接失败\n' + (gaoData.msg || '未知错误'));
-        }
-      })
-      .catch(function (gaoError) {
-        console.error('数据库连接测试请求异常：', gaoError);
-        gaoShowResult(false, '连接失败\n请求后端接口出错：' + gaoError.message);
-      })
-      .finally(function () {
-        gaoSubmit.disabled = false;
-      });
-  }
-
-  function gaoResetForm() {
-    document.getElementById('gao_user').value = 'root';
-    document.getElementById('gao_password').value = 'root';
-    document.getElementById('gao_host').value = '127.0.0.1';
-    document.getElementById('gao_port').value = '3306';
-    document.getElementById('gao_database').value = '';
-    gaoResult.className = 'gao_result';
-    gaoResult.textContent = '';
-    console.log('数据库连接测试表单已重置');
-  }
-
-  gaoForm.addEventListener('submit', gaoTestConnection);
-  gaoReset.addEventListener('click', gaoResetForm);
-})();
+document.addEventListener('DOMContentLoaded', () => {
+  gaoLoadConfig();
+  document.getElementById('gao_db_form').addEventListener('submit', gaoSubmitDb);
+  document.getElementById('gao_db_reset').addEventListener('click', () => {
+    gaoLoadConfig();
+    gaoToast('已重置为项目配置');
+  });
+});

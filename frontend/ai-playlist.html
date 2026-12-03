@@ -1,0 +1,76 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐 · AI 场景歌单</title>
+  <link rel="icon" href="images/gao_logo.svg">
+  <link rel="stylesheet" href="css/gaozikuo.css">
+</head>
+<body data-gao-page="ai">
+  <div class="gao_app">
+    <header class="gao_header">
+      <a class="gao_header_action" href="index.html" aria-label="返回首页">
+        <svg class="gao_icon gao_icon_lg" aria-hidden="true"><use href="#gao-icon-back"></use></svg>
+      </a>
+      <h1 class="gao_brand" style="font-size:16px;">AI 场景歌单</h1>
+      <a class="gao_search_entry" href="search.html">
+        <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-search"></use></svg>
+        <span>搜索</span>
+      </a>
+    </header>
+
+    <main class="gao_main">
+      <section class="gao_ai_card gao_fade_up">
+        <div class="gao_ai_title">
+          <svg class="gao_icon gao_icon_lg" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg>
+          说说你想听什么
+        </div>
+        <p class="gao_ai_desc">大模型会把一句话解析成流派 / 情绪 / 场景 / 语言标签，再和本地 42 首歌的标签匹配排序。</p>
+        <textarea class="gao_ai_input" id="gao_ai_input" maxlength="100" placeholder="例如：适合深夜写代码的低保真电子，安静一点"></textarea>
+        <div class="gao_ai_examples" id="gao_ai_examples"></div>
+        <div class="gao_error" id="gao_ai_error" style="color:#ffe0e0;"></div>
+        <button class="gao_btn gao_btn_primary gao_btn_block" id="gao_ai_submit" type="button" style="margin-top:10px;">
+          <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg>
+          生成我的歌单
+        </button>
+        <p class="gao_hint" style="color:rgba(255,255,255,0.7);margin-top:8px;">密钥保存在后端 .env，前端不接触任何 API Key</p>
+      </section>
+
+      <section class="gao_section gao_ai_result" id="gao_ai_result" style="margin-top:16px;">
+        <div class="gao_section_head">
+          <h2 class="gao_section_title">AI 理解到的标签</h2>
+          <span class="gao_section_more" id="gao_ai_source"></span>
+        </div>
+        <div class="gao_ai_tags" id="gao_ai_tags"></div>
+        <div class="gao_song_list" id="gao_ai_list" style="margin-top:12px;"></div>
+      </section>
+    </main>
+
+    <footer class="gao_footer">
+      <p>接口：POST /api/llm/playlist，服务端调用 SiliconFlow（deepseek-ai/DeepSeek-V4-Flash）</p>
+      <p>未配置密钥或调用失败时自动使用本地关键词规则兜底</p>
+      <p><a href="index.html">返回首页</a> · <a href="about.html">关于项目</a></p>
+    </footer>
+  </div>
+
+  <nav class="gao_tabbar">
+    <a class="gao_tab" data-gao-tab="index" href="index.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-home"></use></svg><span>首页</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="list" href="list.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-list"></use></svg><span>分类</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="ai" href="ai-playlist.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg><span>AI 歌单</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="profile" href="profile.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-user"></use></svg><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/gao_common.js"></script>
+  <script src="js/gao_ai.js"></script>
+</body>
+</html>

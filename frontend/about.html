@@ -1,0 +1,105 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐 · 关于项目</title>
+  <link rel="icon" href="images/gao_logo.svg">
+  <link rel="stylesheet" href="css/gaozikuo.css">
+</head>
+<body data-gao-page="about">
+  <div class="gao_app">
+    <header class="gao_header">
+      <a class="gao_header_action" href="index.html" aria-label="返回首页">
+        <svg class="gao_icon gao_icon_lg" aria-hidden="true"><use href="#gao-icon-back"></use></svg>
+      </a>
+      <h1 class="gao_brand" style="font-size:16px;">关于项目</h1>
+      <a class="gao_search_entry" href="search.html">
+        <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-search"></use></svg>
+        <span>搜索</span>
+      </a>
+    </header>
+
+    <main class="gao_main">
+      <section class="gao_about_card gao_fade_up">
+        <div class="gao_about_title">项目概况</div>
+        <p class="gao_about_text">
+          网易云音乐平台（移动端）· 高级网页设计I 三级项目。<br>
+          作者：高梓括　学号：24001011019　日期：2026-12-03<br>
+          所选端：移动端（设计基准 390px，最宽 420px）　后端路径：A（Node.js + MySQL）
+        </p>
+      </section>
+
+      <section class="gao_about_card">
+        <div class="gao_about_title">技术架构</div>
+        <p class="gao_about_text">
+          表现层：HTML5 + CSS3 + 原生 JavaScript（ES6+），全站唯一外部样式 gaozikuo.css；<br>
+          数据层：Express 提供 RESTful 接口，MySQL 存储 4 张业务表；<br>
+          能力层：SiliconFlow 大模型语义解析 + Jaccard 相似度协同过滤；<br>
+          管理层：后台三实体 CRUD、搜索、分页与 ECharts 仪表盘。
+        </p>
+      </section>
+
+      <section class="gao_about_card">
+        <div class="gao_about_title">本地图标方案（iconfont 替代）</div>
+        <p class="gao_about_text">全部图标为本地 SVG 雪碧图，无任何 CDN 引用，页面中通过 use 引用：</p>
+        <div class="gao_icon_grid">
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-home"></use></svg>首页</div>
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-search"></use></svg>搜索</div>
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-heart"></use></svg>收藏</div>
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg>AI</div>
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-chart"></use></svg>图表</div>
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-database"></use></svg>数据库</div>
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-clock"></use></svg>历史</div>
+          <div class="gao_icon_cell"><svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-list"></use></svg>列表</div>
+        </div>
+      </section>
+
+      <section class="gao_about_card">
+        <div class="gao_about_title">前台页面清单（9 页）</div>
+        <p class="gao_about_text">
+          index.html 首页 · list.html 列表 · detail.html 详情 · login.html 登录 ·
+          register.html 注册 · profile.html 个人中心 · search.html 搜索 ·
+          ai-playlist.html AI 歌单 · about.html 关于
+        </p>
+      </section>
+
+      <section class="gao_about_card">
+        <div class="gao_about_title">功能入口</div>
+        <div class="gao_chip_wrap">
+          <a class="gao_chip" href="index.html">首页</a>
+          <a class="gao_chip" href="list.html">歌单分类</a>
+          <a class="gao_chip" href="search.html">关键词搜索</a>
+          <a class="gao_chip" href="ai-playlist.html">AI 歌单</a>
+          <a class="gao_chip" href="profile.html">个人中心</a>
+          <a class="gao_chip" href="database.html">数据库测试</a>
+          <a class="gao_chip" href="admin/admin-login.html">后台管理</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="gao_footer">
+      <p>高梓括 · 24001011019 · 高级网页设计I 三级项目</p>
+      <p><a href="index.html">返回首页</a></p>
+    </footer>
+  </div>
+
+  <nav class="gao_tabbar">
+    <a class="gao_tab" data-gao-tab="index" href="index.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-home"></use></svg><span>首页</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="list" href="list.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-list"></use></svg><span>分类</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="ai" href="ai-playlist.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg><span>AI 歌单</span>
+    </a>
+    <a class="gao_tab" data-gao-tab="profile" href="profile.html">
+      <svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-user"></use></svg><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/gao_common.js"></script>
+</body>
+</html>
