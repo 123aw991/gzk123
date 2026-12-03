@@ -1,0 +1,9 @@
+node_modules/
+.env
+.tmp_docx/
+.uploads/
+# 原始需求文档（含账号信息，不纳入版本库）
+全栈提示词*.docx
+Thumbs.db
+.DS_Store
+npm-debug.log*

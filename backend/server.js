@@ -1,0 +1,42 @@
+/**
+ * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 后端入口：Express 服务，托管 frontend/，接口统一以 /api/ 为前缀
+ */
+require('dotenv').config();
+
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const gaoDatabaseRoute = require('./routes/gao_database.route');
+
+const gaoApp = express();
+// AGENTS.md 规定端口为 019；浏览器禁止访问 1024 以下端口，故实际监听 8019
+const GAO_PORT = 8019;
+
+// 后端支持所有跨域访问
+gaoApp.use(cors());
+gaoApp.use(express.json());
+gaoApp.use(express.urlencoded({ extended: true }));
+
+// 托管前端静态页面
+gaoApp.use(express.static(path.join(__dirname, '..', 'frontend')));
+
+// RESTful 接口
+gaoApp.get('/api/health', (gaoReq, gaoRes) => {
+  gaoRes.json({
+    code: 0,
+    msg: '服务运行正常',
+    data: { gaoTime: new Date().toISOString() }
+  });
+});
+
+gaoApp.use('/api', gaoDatabaseRoute);
+
+// 未匹配的接口统一返回 404
+gaoApp.use('/api', (gaoReq, gaoRes) => {
+  gaoRes.status(404).json({ code: 404, msg: '接口不存在', data: null });
+});
+
+gaoApp.listen(GAO_PORT, () => {
+  console.log('gzk 服务已启动：http://localhost:' + GAO_PORT + '/');
+});
