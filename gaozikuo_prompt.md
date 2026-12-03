@@ -143,3 +143,13 @@ AI 歌单生成页要能真的工作，调用 SiliconFlow 的大模型解析自�
 产出与修改：用 curl 验证全部接口（含 CRUD 与 401 拦截），用浏览器逐页验证首页、详情、AI 歌单、搜索、登录收藏、后台仪表盘；补齐 gao_interface.md、gao_database.md、readme.md 与提示词记录；按功能分阶段执行 git 提交。
 
 大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-03（第十五次）
+
+提示词全文：
+
+我现在已经填写完 APIKey 密钥了
+
+产出与修改：确认 backend/.env 的 LLM_API_KEY 已配置并重启服务；实测该模型带 reasoning 过程，首包超过 15 秒导致超时兜底，遂把 LLM 请求超时放宽到 45 秒并限制 max_tokens=900；重新请求 /api/llm/playlist 返回 source=llm，标签由大模型解析（电子/舒缓/深夜），前端标签区显示"大模型解析"。
+
+大模型名称：DeepSeek-V4.1-Flash

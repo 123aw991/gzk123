@@ -115,12 +115,14 @@ async function gaoCallLlm(gaoText) {
     body: JSON.stringify({
       model: process.env.LLM_MODEL || 'deepseek-ai/DeepSeek-V4-Flash',
       temperature: 0.2,
+      max_tokens: 900,
       messages: [
         { role: 'system', content: gaoPrompt.gaoSystem },
         { role: 'user', content: gaoPrompt.gaoUser }
       ]
     }),
-    signal: AbortSignal.timeout(15000)
+    // 该模型带推理过程，首包较慢，超时放宽到 45 秒
+    signal: AbortSignal.timeout(45000)
   });
 
   if (!gaoResponse.ok) {
