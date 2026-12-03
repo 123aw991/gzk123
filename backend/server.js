@@ -7,6 +7,13 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+
+const gaoSongRoute = require('./routes/gao_song.route');
+const gaoPlaylistRoute = require('./routes/gao_playlist.route');
+const gaoUserRoute = require('./routes/gao_user.route');
+const gaoLikeRoute = require('./routes/gao_like.route');
+const gaoLlmRoute = require('./routes/gao_llm.route');
+const gaoAdminRoute = require('./routes/gao_admin.route');
 const gaoDatabaseRoute = require('./routes/gao_database.route');
 
 const gaoApp = express();
@@ -15,13 +22,13 @@ const GAO_PORT = 8019;
 
 // 后端支持所有跨域访问
 gaoApp.use(cors());
-gaoApp.use(express.json());
+gaoApp.use(express.json({ limit: '1mb' }));
 gaoApp.use(express.urlencoded({ extended: true }));
 
 // 托管前端静态页面
 gaoApp.use(express.static(path.join(__dirname, '..', 'frontend')));
 
-// RESTful 接口
+// 健康检查
 gaoApp.get('/api/health', (gaoReq, gaoRes) => {
   gaoRes.json({
     code: 0,
@@ -30,6 +37,13 @@ gaoApp.get('/api/health', (gaoReq, gaoRes) => {
   });
 });
 
+// RESTful 接口
+gaoApp.use('/api', gaoSongRoute);
+gaoApp.use('/api', gaoPlaylistRoute);
+gaoApp.use('/api', gaoUserRoute);
+gaoApp.use('/api', gaoLikeRoute);
+gaoApp.use('/api', gaoLlmRoute);
+gaoApp.use('/api', gaoAdminRoute);
 gaoApp.use('/api', gaoDatabaseRoute);
 
 // 未匹配的接口统一返回 404

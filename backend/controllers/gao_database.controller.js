@@ -16,6 +16,10 @@ async function gaoTestConnection(gaoReq, gaoRes) {
     return gaoRes.json({ code: 1, msg: '用户名不能为空', data: null });
   }
 
+  if (!gaoPassword) {
+    return gaoRes.json({ code: 1, msg: '密码不能为空', data: null });
+  }
+
   const gaoStart = Date.now();
 
   try {
@@ -52,6 +56,24 @@ async function gaoTestConnection(gaoReq, gaoRes) {
   }
 }
 
+// 读取项目数据库配置，供前端预填表单（本地演示页与应用同源，仅用于展示真实连接）
+function gaoGetConfig(gaoReq, gaoRes) {
+  const gaoConfig = {
+    gaoUser: process.env.DB_USER || '',
+    gaoPassword: process.env.DB_PASSWORD || '',
+    gaoHost: process.env.DB_HOST || '127.0.0.1',
+    gaoPort: 3306,
+    gaoDatabase: process.env.DB_NAME || ''
+  };
+
+  if (!gaoConfig.gaoUser) {
+    return gaoRes.json({ code: 1, msg: '项目数据库配置缺失，请检查 backend/.env', data: null });
+  }
+
+  return gaoRes.json({ code: 0, msg: '项目数据库配置读取成功', data: gaoConfig });
+}
+
 module.exports = {
-  gaoTestConnection: gaoTestConnection
+  gaoTestConnection: gaoTestConnection,
+  gaoGetConfig: gaoGetConfig
 };

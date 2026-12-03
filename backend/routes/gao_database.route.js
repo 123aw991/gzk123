@@ -7,6 +7,7 @@ const gaoDatabaseController = require('../controllers/gao_database.controller');
 
 const gaoRouter = express.Router();
 
+gaoRouter.get('/database/config', gaoDatabaseController.gaoGetConfig);
 gaoRouter.post('/database/test', gaoDatabaseController.gaoTestConnection);
 
 module.exports = gaoRouter;
