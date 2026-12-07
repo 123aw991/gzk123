@@ -340,8 +340,14 @@ button {
 }
 
 .gao_song_info {
+  display: block;
   flex: 1;
   min-width: 0;
+}
+
+.gao_song_cover_link {
+  display: block;
+  flex-shrink: 0;
 }
 
 .gao_song_title {
@@ -1650,8 +1656,9 @@ button {
 }
 
 /* ========== 21. 首页（网易云风格改版） ========== */
-body[data-gao-page="index"] .gao_app {
-  padding-bottom: 104px;
+body[data-gao-page="index"] .gao_app,
+body[data-gao-player="on"] .gao_app {
+  padding-bottom: 124px;
 }
 
 .gao_home_header {
@@ -1747,6 +1754,7 @@ body[data-gao-page="index"] .gao_app {
 .gao_home_banner_track {
   display: flex;
   transition: transform 0.5s cubic-bezier(0.32, 0.72, 0.28, 1);
+  touch-action: pan-y;
 }
 
 .gao_home_banner_slide {
@@ -2499,5 +2507,199 @@ body[data-gao-page="index"] .gao_app {
   font-size: 11px;
   line-height: 1.7;
   color: #b4b4bc;
+}
+
+/* ========== 22. 全屏播放页 ========== */
+.gao_player_cover_link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.gao_player_text {
+  text-decoration: none;
+}
+
+.gao_player_floating {
+  bottom: 18px;
+}
+
+.gao_p_app {
+  background: linear-gradient(180deg, #f8f4f1 0%, #f4f4f7 42%, #ffffff 100%);
+  padding-bottom: 30px;
+}
+
+.gao_p_header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 6px;
+}
+
+.gao_p_header_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #2b2b2b;
+}
+
+.gao_p_header_text {
+  flex: 1;
+  text-align: center;
+}
+
+.gao_p_header_title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.gao_p_header_sub {
+  font-size: 11px;
+  color: #9b9ba3;
+}
+
+.gao_p_main {
+  padding: 8px 26px 0;
+  text-align: center;
+}
+
+.gao_p_disc {
+  width: 258px;
+  height: 258px;
+  margin: 18px auto 30px;
+  padding: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #2c2c2c 0 30%, #131313 31% 100%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  animation: gao_rotate 22s linear infinite;
+  animation-play-state: paused;
+}
+
+.gao_p_disc_playing {
+  animation-play-state: running;
+}
+
+.gao_p_cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.gao_p_title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.5px;
+}
+
+.gao_p_artist {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #8b8b93;
+}
+
+.gao_p_progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 26px 0 4px;
+}
+
+.gao_p_time {
+  width: 38px;
+  font-size: 11px;
+  color: #a3a3ab;
+}
+
+.gao_p_bar {
+  flex: 1;
+  height: 3px;
+  background: #e4e4ea;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gao_p_bar_fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ff5a5a, #c20c0c);
+  border-radius: 2px;
+  transition: width 0.45s linear;
+}
+
+.gao_p_ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 2px;
+}
+
+.gao_p_ctrl_side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 44px;
+  height: 44px;
+  color: #3a3a3a;
+}
+
+.gao_p_ctrl_side .gao_iconfont {
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+}
+
+.gao_p_prev_icon {
+  transform: rotate(180deg);
+}
+
+.gao_p_like_num {
+  font-size: 10px;
+  color: #9b9ba3;
+}
+
+.gao_p_ctrl_main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  color: #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff5a5a, #c20c0c);
+  box-shadow: 0 10px 24px rgba(194, 12, 12, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.gao_p_ctrl_main:active {
+  transform: scale(0.94);
+}
+
+.gao_p_ctrl_main .gao_iconfont {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.gao_p_note {
+  margin-top: 26px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #b0b0b8;
+}
+
+.gao_p_back_link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--gao_red);
 }
 

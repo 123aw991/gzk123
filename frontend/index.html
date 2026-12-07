@@ -8,7 +8,7 @@
   <link rel="icon" href="images/gao_logo.svg">
   <link rel="stylesheet" href="css/gaozikuo.css">
 </head>
-<body data-gao-page="index">
+<body data-gao-page="index" data-gao-player="on">
   <div class="gao_app gao_home_app">
     <header class="gao_home_header">
       <button class="gao_home_menu" id="gao_menu_btn" type="button" aria-label="打开侧边菜单">
@@ -80,6 +80,7 @@
           <a class="gao_home_row" href="search.html">按歌曲搜索<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
           <a class="gao_home_row" href="list.html">歌单广场<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
           <a class="gao_home_row" href="ai-playlist.html">AI 场景歌单<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
+          <a class="gao_home_row" href="player.html">全屏播放器<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
           <a class="gao_home_row" href="profile.html">我的收藏<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
           <a class="gao_home_row" href="about.html">关于项目<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
           <a class="gao_home_row" href="database.html">数据库测试<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
@@ -87,21 +88,6 @@
         </div>
       </section>
     </main>
-
-    <div class="gao_player" id="gao_player">
-      <canvas class="gao_player_wave" id="gao_wave" aria-hidden="true"></canvas>
-      <img class="gao_player_cover" id="gao_player_cover" src="images/gao_cover_pop.svg" alt="当前歌曲封面">
-      <div class="gao_player_text">
-        <span class="gao_player_title" id="gao_player_title">选择一首歌开始播放</span>
-        <span class="gao_player_artist" id="gao_player_artist">云音乐 · 演示播放</span>
-      </div>
-      <button class="gao_player_btn" id="gao_player_btn" type="button" aria-label="播放或暂停">
-        <i class="gao_iconfont gao_iconfont_play" id="gao_player_icon" aria-hidden="true"></i>
-      </button>
-      <a class="gao_player_list" href="list.html" aria-label="打开播放列表">
-        <i class="gao_iconfont gao_iconfont_list" aria-hidden="true"></i>
-      </a>
-    </div>
 
     <nav class="gao_tabbar gao_home_tabbar" aria-label="底部导航">
       <a class="gao_tab" data-gao-tab="index" href="index.html">

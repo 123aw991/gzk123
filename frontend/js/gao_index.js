@@ -22,8 +22,8 @@ const gaoRankGenres = ['流行', '民谣', '说唱'];
 let gaoSlideIndex = 0;
 let gaoSlideTimer = null;
 let gaoSlideTotal = 0;
-let gaoIsPlaying = false;
-let gaoCurrentSong = null;
+let gaoTouchStartX = 0;
+let gaoTouchMoved = false;
 
 function gaoCoverOf(gaoItem) {
   return gaoItem.cover || gaoGenreCover[gaoItem.genre] || gaoGenreCover[gaoItem.category] || 'images/gao_cover_pop.svg';
@@ -82,8 +82,48 @@ function gaoRenderBanner(gaoSongs) {
 
   gaoSlideIndex = 0;
   gaoGoSlide(0);
+  gaoInitBannerSwipe();
   if (gaoSlideTimer) clearInterval(gaoSlideTimer);
   gaoSlideTimer = setInterval(() => gaoGoSlide(gaoSlideIndex + 1), 4000);
+}
+
+/* 轮播支持手指左右滑动切换（Pointer 事件同时兼容触屏与鼠标拖动） */
+function gaoInitBannerSwipe() {
+  const gaoBanner = document.getElementById('gao_banner');
+  if (!gaoBanner) return;
+  let gaoPressing = false;
+
+  gaoBanner.addEventListener('pointerdown', (gaoEvent) => {
+    gaoPressing = true;
+    gaoTouchStartX = gaoEvent.clientX;
+    gaoTouchMoved = false;
+  }, true);
+
+  gaoBanner.addEventListener('pointermove', (gaoEvent) => {
+    if (!gaoPressing) return;
+    if (Math.abs(gaoEvent.clientX - gaoTouchStartX) > 8) gaoTouchMoved = true;
+  }, true);
+
+  gaoBanner.addEventListener('pointerup', (gaoEvent) => {
+    if (!gaoPressing) return;
+    gaoPressing = false;
+    const gaoDelta = gaoEvent.clientX - gaoTouchStartX;
+    if (Math.abs(gaoDelta) > 40) {
+      gaoGoSlide(gaoSlideIndex + (gaoDelta < 0 ? 1 : -1));
+    }
+  }, true);
+
+  gaoBanner.addEventListener('pointercancel', () => {
+    gaoPressing = false;
+  }, true);
+
+  /* 滑动结束时不触发轮播卡的跳转 */
+  gaoBanner.addEventListener('click', (gaoEvent) => {
+    if (gaoTouchMoved) {
+      gaoEvent.preventDefault();
+      gaoTouchMoved = false;
+    }
+  }, true);
 }
 
 function gaoGoSlide(gaoIndex) {
@@ -158,8 +198,13 @@ function gaoHomeNewRow(gaoSong) {
     '    <div class="gao_home_newdesc">' + gaoEscape(gaoSong.artist) + ' · ' + gaoEscape(gaoSong.genre) +
     '      · ' + gaoEscape(gaoSong.year || '') + (gaoMood ? ' · ' + gaoEscape(gaoMood) : '') + '</div>' +
     '  </div>' +
-    '  <button class="gao_home_newplay" type="button" data-gao-play="' + gaoSong.id + '" aria-label="播放 ' + gaoEscape(gaoSong.title) + '">' +
-    '    ' + gaoIcon('gao-icon-play') +
+    '  <button class="gao_home_newplay" type="button" aria-label="播放 ' + gaoEscape(gaoSong.title) + '"' +
+    ' data-gao-play="1" data-gao-play-id="' + gaoSong.id + '"' +
+    ' data-gao-play-title="' + gaoEscape(gaoSong.title) + '"' +
+    ' data-gao-play-artist="' + gaoEscape(gaoSong.artist) + '"' +
+    ' data-gao-play-cover="' + gaoEscape(gaoCover) + '"' +
+    ' data-gao-play-genre="' + gaoEscape(gaoSong.genre || '') + '">' +
+    gaoIcon('gao-icon-play') +
     '  </button>' +
     '</div>';
 }
@@ -169,12 +214,6 @@ function gaoRenderNewSongs(gaoSongs) {
   if (!gaoBox) return;
   const gaoRows = gaoSongs.slice(0, 4);
   gaoBox.innerHTML = gaoRows.length ? gaoRows.map(gaoHomeNewRow).join('') : gaoEmptyHTML('暂无新歌');
-  gaoBox.querySelectorAll('[data-gao-play]').forEach((gaoBtn) => {
-    gaoBtn.addEventListener('click', () => {
-      const gaoSong = gaoSongs.find((gaoItem) => String(gaoItem.id) === gaoBtn.dataset.gaoPlay);
-      if (gaoSong) gaoPlaySong(gaoSong);
-    });
-  });
 }
 
 /* ---------------- 排行榜 ---------------- */
@@ -193,41 +232,6 @@ function gaoRenderRank(gaoSongs) {
       '  <div class="gao_home_ranksongs">' + gaoEscape(gaoNames) + '</div>' +
       '</div>';
   }).join('');
-}
-
-/* ---------------- 悬浮播放条 ---------------- */
-function gaoPlaySong(gaoSong) {
-  gaoCurrentSong = gaoSong;
-  gaoIsPlaying = true;
-  const gaoCover = document.getElementById('gao_player_cover');
-  const gaoTitle = document.getElementById('gao_player_title');
-  const gaoArtist = document.getElementById('gao_player_artist');
-  if (gaoCover) gaoCover.src = gaoCoverOf(gaoSong);
-  if (gaoTitle) gaoTitle.textContent = gaoSong.title;
-  if (gaoArtist) gaoArtist.textContent = gaoSong.artist + ' · ' + (gaoSong.genre || '音乐');
-  gaoSyncPlayerIcon();
-  gaoToast('正在播放：' + gaoSong.title);
-}
-
-function gaoSyncPlayerIcon() {
-  const gaoIconEl = document.getElementById('gao_player_icon');
-  const gaoPlayerBox = document.getElementById('gao_player');
-  if (gaoPlayerBox) gaoPlayerBox.classList.toggle('gao_player_playing', gaoIsPlaying);
-  if (!gaoIconEl) return;
-  gaoIconEl.className = 'gao_iconfont ' + (gaoIsPlaying ? 'gao_iconfont_pause' : 'gao_iconfont_play');
-}
-
-function gaoInitPlayer() {
-  const gaoBtn = document.getElementById('gao_player_btn');
-  if (!gaoBtn) return;
-  gaoBtn.addEventListener('click', () => {
-    if (!gaoCurrentSong) {
-      gaoToast('请先在“新歌新碟”里选一首歌');
-      return;
-    }
-    gaoIsPlaying = !gaoIsPlaying;
-    gaoSyncPlayerIcon();
-  });
 }
 
 /* ---------------- 频道跳转 ---------------- */
@@ -286,14 +290,14 @@ async function gaoLoadHomeData() {
     gaoRenderBanner(gaoSongs);
     gaoRenderNewSongs(gaoSongs);
     gaoRenderRank(gaoSongs);
-    if (gaoSongs.length) {
-      gaoCurrentSong = gaoSongs[0];
-      const gaoCover = document.getElementById('gao_player_cover');
-      const gaoTitle = document.getElementById('gao_player_title');
-      const gaoArtist = document.getElementById('gao_player_artist');
-      if (gaoCover) gaoCover.src = gaoCoverOf(gaoSongs[0]);
-      if (gaoTitle) gaoTitle.textContent = gaoSongs[0].title;
-      if (gaoArtist) gaoArtist.textContent = gaoSongs[0].artist + ' · ' + gaoSongs[0].genre;
+    if (gaoSongs.length && !gaoPlayerState.gaoSong) {
+      gaoPlayerSet({
+        id: gaoSongs[0].id,
+        title: gaoSongs[0].title,
+        artist: gaoSongs[0].artist,
+        genre: gaoSongs[0].genre,
+        cover: gaoCoverOf(gaoSongs[0])
+      });
     }
   } else {
     gaoRenderBanner([]);
@@ -303,71 +307,9 @@ async function gaoLoadHomeData() {
   }
 }
 
-/* ---------------- canvas 波形动画（播放条内） ---------------- */
-function gaoInitWave() {
-  const gaoCanvas = document.getElementById('gao_wave');
-  if (!gaoCanvas) return;
-  const gaoCtx = gaoCanvas.getContext('2d');
-  let gaoWidth = 0;
-  let gaoHeight = 0;
-
-  function gaoResize() {
-    const gaoRect = gaoCanvas.getBoundingClientRect();
-    const gaoDpr = window.devicePixelRatio || 1;
-    gaoWidth = gaoRect.width;
-    gaoHeight = gaoRect.height;
-    gaoCanvas.width = Math.max(1, gaoWidth * gaoDpr);
-    gaoCanvas.height = Math.max(1, gaoHeight * gaoDpr);
-    gaoCtx.setTransform(gaoDpr, 0, 0, gaoDpr, 0, 0);
-    gaoDraw(gaoIsPlaying ? performance.now() : 0);
-  }
-
-  function gaoDraw(gaoTime) {
-    gaoCtx.clearRect(0, 0, gaoWidth, gaoHeight);
-    if (!gaoHeight) return;
-
-    const gaoT = gaoTime / 1000;
-    const gaoBars = Math.floor(gaoWidth / 7);
-    const gaoBarWidth = 3;
-    const gaoGap = (gaoWidth - gaoBars * gaoBarWidth) / (gaoBars + 1);
-
-    gaoCtx.fillStyle = '#c20c0c';
-    for (let gaoI = 0; gaoI < gaoBars; gaoI++) {
-      const gaoWave = gaoIsPlaying
-        ? Math.sin(gaoT * 2.4 + gaoI * 0.42) * 0.5 + 0.5
-        : Math.sin(gaoI * 0.42) * 0.2 + 0.35;
-      const gaoBarHeight = 3 + gaoWave * (gaoHeight - 6);
-      const gaoX = gaoGap + gaoI * (gaoBarWidth + gaoGap);
-      gaoCtx.globalAlpha = gaoIsPlaying ? 0.28 + gaoWave * 0.4 : 0.2;
-      gaoCtx.beginPath();
-      gaoCtx.roundRect(gaoX, (gaoHeight - gaoBarHeight) / 2, gaoBarWidth, gaoBarHeight, 1.5);
-      gaoCtx.fill();
-    }
-    gaoCtx.globalAlpha = 1;
-  }
-
-  function gaoLoop(gaoTime) {
-    if (gaoIsPlaying) gaoDraw(gaoTime);
-    requestAnimationFrame(gaoLoop);
-  }
-
-  gaoResize();
-  window.addEventListener('resize', gaoResize);
-  requestAnimationFrame(gaoLoop);
-
-  const gaoBtn = document.getElementById('gao_player_btn');
-  if (gaoBtn) {
-    gaoBtn.addEventListener('click', () => {
-      if (!gaoIsPlaying) gaoDraw(0);
-    });
-  }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   gaoRenderGrid();
   gaoInitChannels();
   gaoInitDrawer();
-  gaoInitPlayer();
-  gaoInitWave();
   gaoLoadHomeData();
 });

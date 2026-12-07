@@ -10,7 +10,7 @@
 
 ## 一、项目概况
 
-以网易云音乐移动端为参考对象，独立实现一个移动端音乐平台：围绕"发现音乐 → 查看详情 → 收藏互动 → 个性化推荐"的完整路径，包含 9 个前台页面、5 个后台管理页面、4 张业务表、20 余个 RESTful 接口，以及两项自有扩展能力：
+以网易云音乐移动端为参考对象，独立实现一个移动端音乐平台：围绕"发现音乐 → 查看详情 → 收藏互动 → 个性化推荐"的完整路径，包含 10 个前台页面、5 个后台管理页面、4 张业务表、20 余个 RESTful 接口，以及两项自有扩展能力：
 
 1. AI 场景歌单生成：自然语言描述 → 大模型解析成流派/情绪/场景/语言标签 → 与本地歌曲标签匹配排序；
 2. 相似品味推荐：基于收藏集合的 Jaccard 相似度协同过滤，输出"和你收藏重合度 x% 的用户也在听"的可解释推荐。
@@ -44,6 +44,7 @@
 │  ├─ profile.html               # 个人中心（我的收藏 + 相似品味推荐）
 │  ├─ search.html                # 搜索（历史记录 + 结果过滤）
 │  ├─ ai-playlist.html           # AI 场景歌单生成
+│  ├─ player.html                # 全屏播放页（模拟进度、上一首/下一首、收藏）
 │  ├─ about.html                 # 关于 / 技术栈 / 图标展示
 │  ├─ database.html              # 数据库连接测试
 │  ├─ admin/                     # 后台 5 页
@@ -117,6 +118,7 @@ node server.js    # 或双击根目录 run.bat
 | profile.html | `GET /api/user/profile`、`GET /api/like/mine`、`GET /api/recommend/similar` |
 | search.html | `GET /api/song/search` |
 | ai-playlist.html | `POST /api/llm/playlist` |
+| player.html | `GET /api/song/list`、`GET /api/song/detail`、`POST /api/like`、`DELETE /api/like/:id` |
 | admin/dashboard.html | `GET /api/admin/stat/overview` |
 | admin/{song,playlist,user}.html | `/api/admin/{实体}/list`、`POST`、`PUT`、`DELETE` |
 
@@ -126,16 +128,16 @@ node server.js    # 或双击根目录 run.bat
 
 | 编号 | 类型 | 效果 | 位置 |
 | --- | --- | --- | --- |
-| 1 | JS | 轮播图（自动播放 + 点击指示点切换 + 位移过渡） | 首页 |
+| 1 | JS | 轮播图（自动播放 + 指示点切换 + 手势滑动/鼠标拖拽） | 首页 |
 | 2 | JS | Tab 分类切换 | 列表页 |
 | 3 | JS | 频道滚动跳转 + 页头滚动阴影、返回顶部 | 首页 / 全站 |
-| 4 | JS | 本地存储（搜索历史、登录态） | 搜索 / 全站 |
+| 4 | JS | 本地存储（搜索历史、登录态、播放状态 sessionStorage） | 全站 |
 | 5 | JS | 表单校验 | 登录 / 注册 / 后台 |
 | 6 | JS | 搜索过滤（关键词 + 分类二次筛选） | 搜索页 |
-| 7 | JS | 悬浮播放条（播放状态切换、唱片旋转） | 首页 |
-| 8 | 动画 | canvas 波形动画（播放时律动） | 首页播放条 |
+| 7 | JS | 跨页面播放条联动（列表/详情/搜索页的播放按钮统一驱动） | 全站 |
+| 8 | 动画 | canvas 波形动画（播放时律动） | 播放条 |
 | 9 | 动画 | transition 卡片上浮与阴影 | 列表 / 歌单卡片 |
-| 10 | 动画 | animation 唱片旋转、dots 拉伸、抽屉滑入、加载旋转 | 首页 / AI 页 |
+| 10 | 动画 | animation 唱片旋转、dots 拉伸、抽屉滑入、进度条推进 | 首页 / 播放页 |
 
 ## 八、数据库
 

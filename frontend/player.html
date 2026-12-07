@@ -1,0 +1,69 @@
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐 · 正在播放</title>
+  <link rel="icon" href="images/gao_logo.svg">
+  <link rel="stylesheet" href="css/gaozikuo.css">
+</head>
+<body data-gao-page="player" data-gao-player="off">
+  <div class="gao_app gao_p_app">
+    <header class="gao_p_header">
+      <a class="gao_p_header_btn" href="index.html" aria-label="返回首页">
+        <i class="gao_iconfont gao_iconfont_back gao_icon_lg" aria-hidden="true"></i>
+      </a>
+      <div class="gao_p_header_text">
+        <div class="gao_p_header_title">正在播放</div>
+        <div class="gao_p_header_sub" id="gao_p_from">云音乐 · 演示播放</div>
+      </div>
+      <a class="gao_p_header_btn" href="list.html" aria-label="歌单列表">
+        <i class="gao_iconfont gao_iconfont_list gao_icon_lg" aria-hidden="true"></i>
+      </a>
+    </header>
+
+    <main class="gao_p_main">
+      <div class="gao_p_disc" id="gao_p_disc">
+        <img class="gao_p_cover" id="gao_p_cover" src="images/gao_cover_pop.svg" alt="歌曲封面">
+      </div>
+
+      <h1 class="gao_p_title" id="gao_p_title">正在加载…</h1>
+      <p class="gao_p_artist" id="gao_p_artist">正在获取歌曲信息</p>
+
+      <div class="gao_p_progress">
+        <span class="gao_p_time" id="gao_p_cur">00:00</span>
+        <div class="gao_p_bar" id="gao_p_bar" role="progressbar" aria-label="播放进度">
+          <span class="gao_p_bar_fill" id="gao_p_fill"></span>
+        </div>
+        <span class="gao_p_time" id="gao_p_total">03:30</span>
+      </div>
+
+      <div class="gao_p_ctrl">
+        <button class="gao_p_ctrl_side" id="gao_p_like" type="button" aria-label="收藏这首歌">
+          <i class="gao_iconfont gao_iconfont_heart" id="gao_p_like_icon" aria-hidden="true"></i>
+          <span class="gao_p_like_num" id="gao_p_like_num">0</span>
+        </button>
+        <button class="gao_p_ctrl_side" id="gao_p_prev" type="button" aria-label="上一首">
+          <i class="gao_iconfont gao_iconfont_arrow-right gao_p_prev_icon" aria-hidden="true"></i>
+        </button>
+        <button class="gao_p_ctrl_main" id="gao_p_toggle" type="button" aria-label="播放或暂停">
+          <i class="gao_iconfont gao_iconfont_play" id="gao_p_icon" aria-hidden="true"></i>
+        </button>
+        <button class="gao_p_ctrl_side" id="gao_p_next" type="button" aria-label="下一首">
+          <i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i>
+        </button>
+        <a class="gao_p_ctrl_side" id="gao_p_detail" href="detail.html" aria-label="查看歌曲详情">
+          <i class="gao_iconfont gao_iconfont_music" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <p class="gao_p_note">演示播放：项目未引入音频文件，进度条与播放状态为模拟效果</p>
+      <a class="gao_p_back_link" href="index.html">返回首页继续发现音乐 ›</a>
+    </main>
+  </div>
+
+  <script src="js/gao_common.js"></script>
+  <script src="js/gao_player.js"></script>
+</body>
+</html>
