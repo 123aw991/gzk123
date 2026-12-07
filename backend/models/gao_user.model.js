@@ -23,7 +23,7 @@ async function gaoCreate(gaoData) {
     [
       gaoData.username, gaoData.password,
       gaoData.nickname || gaoData.username,
-      gaoData.avatar || 'images/gao_avatar.svg',
+      gaoData.avatar || 'images/gao_avatar.webp',
       gaoData.role || 'user'
     ]
   );

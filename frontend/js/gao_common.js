@@ -31,16 +31,16 @@ const gaoStorage = {
 };
 
 const gaoGenreCover = {
-  流行: 'images/gao_cover_pop.svg',
-  民谣: 'images/gao_cover_folk.svg',
-  说唱: 'images/gao_cover_rap.svg',
-  电子: 'images/gao_cover_edm.svg',
-  古风: 'images/gao_cover_guofeng.svg',
-  摇滚: 'images/gao_cover_rock.svg',
-  爵士: 'images/gao_cover_jazz.svg',
-  深夜: 'images/gao_cover_night.svg',
-  通勤: 'images/gao_cover_commute.svg',
-  学习: 'images/gao_cover_study.svg'
+  流行: 'images/gao_cover_pop.webp',
+  民谣: 'images/gao_cover_folk.webp',
+  说唱: 'images/gao_cover_rap.webp',
+  电子: 'images/gao_cover_edm.webp',
+  古风: 'images/gao_cover_guofeng.jpg',
+  摇滚: 'images/gao_cover_rock.webp',
+  爵士: 'images/gao_cover_jazz.webp',
+  深夜: 'images/gao_cover_night.webp',
+  通勤: 'images/gao_cover_commute.webp',
+  学习: 'images/gao_cover_study.jpg'
 };
 
 /* ---------------- 请求封装 ---------------- */
@@ -132,7 +132,7 @@ function gaoEmptyHTML(gaoText) {
 
 /* ---------------- 组件渲染 ---------------- */
 function gaoSongHTML(gaoSong) {
-  const gaoCoverImg = gaoSong.cover || gaoGenreCover[gaoSong.genre] || 'images/gao_cover_pop.svg';
+  const gaoCoverImg = gaoSong.cover || gaoGenreCover[gaoSong.genre] || 'images/gao_cover_pop.webp';
   return '' +
     '<div class="gao_song_item">' +
     '  <a class="gao_song_cover_link" href="detail.html?id=' + gaoSong.id + '">' +
@@ -159,7 +159,7 @@ function gaoSongHTML(gaoSong) {
 }
 
 function gaoPlaylistHTML(gaoPlaylist) {
-  const gaoCoverImg = gaoPlaylist.cover || gaoGenreCover[gaoPlaylist.category] || 'images/gao_cover_pop.svg';
+  const gaoCoverImg = gaoPlaylist.cover || gaoGenreCover[gaoPlaylist.category] || 'images/gao_cover_pop.webp';
   return '' +
     '<a class="gao_playlist_card" href="list.html?playlist=' + gaoPlaylist.id + '">' +
     '  <div class="gao_playlist_cover">' +
@@ -180,7 +180,7 @@ function gaoPlayerBarHTML() {
     '<div class="gao_player" id="gao_player">' +
     '  <canvas class="gao_player_wave" id="gao_wave" aria-hidden="true"></canvas>' +
     '  <a class="gao_player_cover_link" href="player.html" aria-label="打开全屏播放页">' +
-    '    <img class="gao_player_cover" id="gao_player_cover" src="images/gao_cover_pop.svg" alt="当前歌曲封面">' +
+    '    <img class="gao_player_cover" id="gao_player_cover" src="images/gao_cover_pop.webp" alt="当前歌曲封面">' +
     '  </a>' +
     '  <a class="gao_player_text" href="player.html">' +
     '    <span class="gao_player_title" id="gao_player_title">选择一首歌开始播放</span>' +
@@ -224,7 +224,7 @@ function gaoPlayerRender() {
   if (gaoSong) {
     const gaoCover = document.getElementById('gao_player_cover');
     const gaoTitle = document.getElementById('gao_player_title');
-    if (gaoCover) gaoCover.src = gaoSong.cover || gaoGenreCover[gaoSong.genre] || 'images/gao_cover_pop.svg';
+    if (gaoCover) gaoCover.src = gaoSong.cover || gaoGenreCover[gaoSong.genre] || 'images/gao_cover_pop.webp';
     if (gaoTitle) gaoTitle.textContent = (gaoSong.title || '') + ' - ' + (gaoSong.artist || '未知歌手');
   }
   const gaoIconEl = document.getElementById('gao_player_icon');

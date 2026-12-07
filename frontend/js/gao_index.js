@@ -24,10 +24,10 @@ const gaoRankGenres = [
 ];
 
 const gaoVillageCovers = [
-  'images/gao_banner_01.svg',
-  'images/gao_banner_02.svg',
-  'images/gao_banner_03.svg',
-  'images/gao_banner_04.svg'
+  'images/gao_banner_01.jpg',
+  'images/gao_banner_02.jpg',
+  'images/gao_banner_03.jpg',
+  'images/gao_banner_04.webp'
 ];
 
 let gaoSlideIndex = 0;
@@ -37,7 +37,7 @@ let gaoTouchStartX = 0;
 let gaoTouchMoved = false;
 
 function gaoCoverOf(gaoItem) {
-  return gaoItem.cover || gaoGenreCover[gaoItem.genre] || gaoGenreCover[gaoItem.category] || 'images/gao_cover_pop.svg';
+  return gaoItem.cover || gaoGenreCover[gaoItem.genre] || gaoGenreCover[gaoItem.category] || 'images/gao_cover_pop.webp';
 }
 
 /* ---------------- 快捷入口宫格 ---------------- */

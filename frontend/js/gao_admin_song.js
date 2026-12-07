@@ -76,7 +76,7 @@ function gaoOpenSongForm(gaoSong) {
   document.getElementById('gao_f_popularity').value = gaoSong ? gaoSong.popularity : 0;
   document.getElementById('gao_f_mood').value = gaoSong ? gaoSong.mood_tags : '';
   document.getElementById('gao_f_scene').value = gaoSong ? gaoSong.scene_tags : '';
-  document.getElementById('gao_f_cover').value = gaoSong ? gaoSong.cover : 'images/gao_cover_pop.svg';
+  document.getElementById('gao_f_cover').value = gaoSong ? gaoSong.cover : 'images/gao_cover_pop.webp';
   document.getElementById('gao_f_playlist').value = gaoSong ? (gaoSong.playlist_id || '') : '';
   document.getElementById('gao_f_lyric').value = gaoSong ? gaoSong.lyric : '';
 

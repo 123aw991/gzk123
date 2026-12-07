@@ -659,3 +659,36 @@ INSERT INTO gao_like (user_id, song_id, created_at) VALUES (15, 26, DATE_SUB(NOW
 -- 校验：各表数据量
 SELECT 'gao_playlist' AS gaoTable, COUNT(*) AS gaoTotal FROM gao_playlist UNION ALL SELECT 'gao_song', COUNT(*) FROM gao_song UNION ALL SELECT 'gao_user', COUNT(*) FROM gao_user UNION ALL SELECT 'gao_like', COUNT(*) FROM gao_like;
 ```
+
+## 2026-12-07 封面图片由 SVG 占位图替换为真实图片
+
+说明：把歌曲、歌单封面从本地生成的 SVG 占位图替换为用户提供的真实图片（webp/jpg），
+文件存放于 frontend/images/，命名规则为 gao_cover_<流派英文>.webp|jpg。
+
+```sql
+-- 歌曲封面按流派统一替换（42 行）
+UPDATE gao_song SET cover = 'images/gao_cover_pop.webp' WHERE genre = '流行';
+UPDATE gao_song SET cover = 'images/gao_cover_folk.webp' WHERE genre = '民谣';
+UPDATE gao_song SET cover = 'images/gao_cover_rap.webp' WHERE genre = '说唱';
+UPDATE gao_song SET cover = 'images/gao_cover_edm.webp' WHERE genre = '电子';
+UPDATE gao_song SET cover = 'images/gao_cover_guofeng.jpg' WHERE genre = '古风';
+UPDATE gao_song SET cover = 'images/gao_cover_rock.webp' WHERE genre = '摇滚';
+UPDATE gao_song SET cover = 'images/gao_cover_jazz.webp' WHERE genre = '爵士';
+
+-- 歌单封面按分类替换（10 行）
+UPDATE gao_playlist SET cover = 'images/gao_cover_pop.webp' WHERE category = '流行';
+UPDATE gao_playlist SET cover = 'images/gao_cover_folk.webp' WHERE category = '民谣';
+UPDATE gao_playlist SET cover = 'images/gao_cover_rap.webp' WHERE category = '说唱';
+UPDATE gao_playlist SET cover = 'images/gao_cover_edm.webp' WHERE category = '电子';
+UPDATE gao_playlist SET cover = 'images/gao_cover_guofeng.jpg' WHERE category = '古风';
+UPDATE gao_playlist SET cover = 'images/gao_cover_rock.webp' WHERE category = '摇滚';
+UPDATE gao_playlist SET cover = 'images/gao_cover_jazz.webp' WHERE category = '爵士';
+UPDATE gao_playlist SET cover = 'images/gao_cover_night.webp' WHERE category = '深夜';
+UPDATE gao_playlist SET cover = 'images/gao_cover_commute.webp' WHERE category = '通勤';
+UPDATE gao_playlist SET cover = 'images/gao_cover_study.jpg' WHERE category = '学习';
+
+-- 校验：每类封面的歌曲数量
+SELECT cover, COUNT(*) FROM gao_song GROUP BY cover;
+```
+
+- 执行时间：2026-12-07

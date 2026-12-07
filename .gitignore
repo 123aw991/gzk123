@@ -8,3 +8,5 @@ Thumbs.db
 .DS_Store
 npm-debug.log*
 .trae-html-share-packages/
+# 原始图片素材（已复制到 frontend/images/，原件不入库）
+图片/

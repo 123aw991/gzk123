@@ -131,7 +131,7 @@ async function gaoCreate(gaoData) {
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       gaoData.title, gaoData.artist,
-      gaoData.cover || 'images/gao_cover_pop.svg',
+      gaoData.cover || 'images/gao_cover_pop.webp',
       gaoData.genre, gaoData.mood_tags || '', gaoData.scene_tags || '',
       gaoData.language || '华语', Number(gaoData.year) || null,
       Number(gaoData.popularity) || 0, gaoData.lyric || '',
@@ -147,7 +147,7 @@ async function gaoUpdate(gaoId, gaoData) {
        language = ?, year = ?, popularity = ?, lyric = ?, playlist_id = ? WHERE id = ?`,
     [
       gaoData.title, gaoData.artist,
-      gaoData.cover || 'images/gao_cover_pop.svg',
+      gaoData.cover || 'images/gao_cover_pop.webp',
       gaoData.genre, gaoData.mood_tags || '', gaoData.scene_tags || '',
       gaoData.language || '华语', Number(gaoData.year) || null,
       Number(gaoData.popularity) || 0, gaoData.lyric || '',

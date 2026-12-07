@@ -56,7 +56,7 @@
 │  ├─ css/gaozikuo.css
 │  ├─ js/                        # gao_common.js + 各页面脚本 + vendor/echarts.min.js
 │  ├─ fonts/                     # iconfont 字体文件（gao_iconfont.woff2）
-│  └─ images/                    # 本地 SVG 封面、横幅、头像、logo
+│  └─ images/                    # 本地图片：真实封面（webp/jpg）、横幅、头像、logo
 └─ backend/
    ├─ server.js                  # 入口：8019，全跨域，托管 frontend/
    ├─ config/gao_db.js           # MySQL 连接池

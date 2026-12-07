@@ -70,7 +70,7 @@ function gaoOpenPlaylistForm(gaoPlaylist) {
   document.getElementById('gao_f_name').value = gaoPlaylist ? gaoPlaylist.name : '';
   document.getElementById('gao_f_category').value = gaoPlaylist ? gaoPlaylist.category : '流行';
   document.getElementById('gao_f_playcount').value = gaoPlaylist ? gaoPlaylist.play_count : 0;
-  document.getElementById('gao_f_cover').value = gaoPlaylist ? gaoPlaylist.cover : 'images/gao_cover_pop.svg';
+  document.getElementById('gao_f_cover').value = gaoPlaylist ? gaoPlaylist.cover : 'images/gao_cover_pop.webp';
   document.getElementById('gao_f_desc').value = gaoPlaylist ? gaoPlaylist.description : '';
 
   gaoOpenModal();

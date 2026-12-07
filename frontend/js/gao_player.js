@@ -60,7 +60,7 @@ function gaoPlayRenderSong() {
   const gaoFrom = document.getElementById('gao_p_from');
   const gaoDetail = document.getElementById('gao_p_detail');
 
-  if (gaoCover) gaoCover.src = gaoSong.cover || gaoGenreCover[gaoSong.genre] || 'images/gao_cover_pop.svg';
+  if (gaoCover) gaoCover.src = gaoSong.cover || gaoGenreCover[gaoSong.genre] || 'images/gao_cover_pop.webp';
   if (gaoTitle) gaoTitle.textContent = gaoSong.title || '未知歌曲';
   if (gaoArtist) gaoArtist.textContent = (gaoSong.artist || '未知歌手') + (gaoSong.genre ? ' · ' + gaoSong.genre : '');
   if (gaoFrom) gaoFrom.textContent = '云音乐 · 演示播放';
@@ -82,7 +82,7 @@ function gaoPlayStep(gaoDir) {
     title: gaoNext.title,
     artist: gaoNext.artist,
     genre: gaoNext.genre,
-    cover: gaoNext.cover || gaoGenreCover[gaoNext.genre] || 'images/gao_cover_pop.svg'
+    cover: gaoNext.cover || gaoGenreCover[gaoNext.genre] || 'images/gao_cover_pop.webp'
   };
   gaoPlayerState.gaoPlaying = true;
   gaoPlayerSave();
@@ -144,7 +144,7 @@ async function gaoPlayInit() {
       title: gaoFirst.title,
       artist: gaoFirst.artist,
       genre: gaoFirst.genre,
-      cover: gaoFirst.cover || gaoGenreCover[gaoFirst.genre] || 'images/gao_cover_pop.svg'
+      cover: gaoFirst.cover || gaoGenreCover[gaoFirst.genre] || 'images/gao_cover_pop.webp'
     };
     gaoPlayerState.gaoPlaying = false;
     gaoPlayerSave();

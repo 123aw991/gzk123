@@ -49,7 +49,7 @@ CREATE TABLE gao_user (
   username VARCHAR(30) NOT NULL COMMENT '登录名',
   password VARCHAR(200) NOT NULL COMMENT '加密存储（salt:scrypt哈希）',
   nickname VARCHAR(40) NOT NULL COMMENT '昵称',
-  avatar VARCHAR(200) DEFAULT 'images/gao_avatar.svg' COMMENT '头像本地路径',
+  avatar VARCHAR(200) DEFAULT 'images/gao_avatar.webp' COMMENT '头像本地路径',
   role VARCHAR(10) NOT NULL DEFAULT 'user' COMMENT 'user/admin',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
   PRIMARY KEY (id),
@@ -70,19 +70,19 @@ CREATE TABLE gao_like (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='收藏表';
 
 -- 测试数据：歌单 10 条
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (1, '深夜写代码', 'images/gao_cover_night.svg', '凌晨两点的屏幕光，陪你把代码一行行写完。', '深夜', 128000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (2, '通勤快节奏', 'images/gao_cover_commute.svg', '地铁与耳机，是打工人最稳定的开场白。', '通勤', 96000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (3, '治愈系民谣', 'images/gao_cover_folk.svg', '木吉他和老故事，适合慢慢听。', '民谣', 152000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (4, '华语流行精选', 'images/gao_cover_pop.svg', '近期循环最多的华语流行单曲合集。', '流行', 210000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (5, '电子氛围空间', 'images/gao_cover_edm.svg', '脉冲、回响与失重感，一起掉进音色里。', '电子', 87000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (6, '说唱火力全开', 'images/gao_cover_rap.svg', '押韵就是武器，节拍就是心跳。', '说唱', 104000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (7, '国风古韵', 'images/gao_cover_guofeng.svg', '一壶酒、一柄剑，唱尽山河旧梦。', '古风', 118000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (8, '摇滚现场', 'images/gao_cover_rock.svg', '失真吉他一响，热血就不肯低头。', '摇滚', 79000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (9, '爵士小酒馆', 'images/gao_cover_jazz.svg', '钢琴、贝斯与微醺的夜。', '爵士', 63000);
-INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (10, '学习专注模式', 'images/gao_cover_study.svg', '低刺激背景音，让注意力停在书页上。', '学习', 91000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (1, '深夜写代码', 'images/gao_cover_night.webp', '凌晨两点的屏幕光，陪你把代码一行行写完。', '深夜', 128000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (2, '通勤快节奏', 'images/gao_cover_commute.webp', '地铁与耳机，是打工人最稳定的开场白。', '通勤', 96000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (3, '治愈系民谣', 'images/gao_cover_folk.webp', '木吉他和老故事，适合慢慢听。', '民谣', 152000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (4, '华语流行精选', 'images/gao_cover_pop.webp', '近期循环最多的华语流行单曲合集。', '流行', 210000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (5, '电子氛围空间', 'images/gao_cover_edm.webp', '脉冲、回响与失重感，一起掉进音色里。', '电子', 87000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (6, '说唱火力全开', 'images/gao_cover_rap.webp', '押韵就是武器，节拍就是心跳。', '说唱', 104000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (7, '国风古韵', 'images/gao_cover_guofeng.jpg', '一壶酒、一柄剑，唱尽山河旧梦。', '古风', 118000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (8, '摇滚现场', 'images/gao_cover_rock.webp', '失真吉他一响，热血就不肯低头。', '摇滚', 79000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (9, '爵士小酒馆', 'images/gao_cover_jazz.webp', '钢琴、贝斯与微醺的夜。', '爵士', 63000);
+INSERT INTO gao_playlist (id, name, cover, description, category, play_count) VALUES (10, '学习专注模式', 'images/gao_cover_study.jpg', '低刺激背景音，让注意力停在书页上。', '学习', 91000);
 
 -- 测试数据：歌曲 42 条
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (1, '晚风告白', '林晚星', 'images/gao_cover_pop.svg', '流行', '治愈,轻快', '通勤,回忆', '华语', 2021, 9820, '把疲惫折成纸船
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (1, '晚风告白', '林晚星', 'images/gao_cover_pop.webp', '流行', '治愈,轻快', '通勤,回忆', '华语', 2021, 9820, '把疲惫折成纸船
 让它顺着急流漂远
 地铁穿过整座城市
 人群里也有我的故事
@@ -92,7 +92,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 阳光落在旧窗台
 如果你也听见
 就把这一刻留在心里', 4);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (2, '城市霓虹', '陈以南', 'images/gao_cover_pop.svg', '流行', '温柔,孤独', '深夜,独处', '华语', 2019, 8730, '你说话时风很轻
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (2, '城市霓虹', '陈以南', 'images/gao_cover_pop.webp', '流行', '温柔,孤独', '深夜,独处', '华语', 2019, 8730, '你说话时风很轻
 像云落在肩上
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -102,7 +102,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 留给以后的夜晚
 如果你也听见
 就把这一刻留在心里', 1);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (3, '夏日信号', '苏见月', 'images/gao_cover_pop.svg', '流行', '轻快,热血', '旅行,运动', '华语', 2023, 9210, '脚步踩在阳光上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (3, '夏日信号', '苏见月', 'images/gao_cover_pop.webp', '流行', '轻快,热血', '旅行,运动', '华语', 2023, 9210, '脚步踩在阳光上
 今天适合去远方
 车窗外的风很自由
 下一站还不知道名字
@@ -112,7 +112,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 哼着歌就到家了
 如果你也听见
 就把这一刻留在心里', 2);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (4, '未寄出的信', '何知遥', 'images/gao_cover_pop.svg', '流行', '伤感,温柔', '回忆,雨天', '华语', 2018, 7640, '路灯把影子拉得很长
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (4, '未寄出的信', '何知遥', 'images/gao_cover_pop.webp', '流行', '伤感,温柔', '回忆,雨天', '华语', 2018, 7640, '路灯把影子拉得很长
 雨点敲着空荡的窗
 旧照片泛着暖色
 那年夏天还很年轻
@@ -122,7 +122,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 连风都学会了轻声
 如果你也听见
 就把这一刻留在心里', 4);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (5, '心跳频率', '林晚星', 'images/gao_cover_pop.svg', '流行', '燃,轻快', '运动,通勤', '华语', 2022, 8850, '鼓点砸在心口上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (5, '心跳频率', '林晚星', 'images/gao_cover_pop.webp', '流行', '燃,轻快', '运动,通勤', '华语', 2022, 8850, '鼓点砸在心口上
 把所有犹豫都烧光
 汗水落在地面上
 心跳比鼓点更响
@@ -132,7 +132,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 只管向前奔跑
 如果你也听见
 就把这一刻留在心里', 4);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (6, '逆光而行', '江屿', 'images/gao_cover_pop.svg', '流行', '热血,治愈', '学习,通勤', '华语', 2020, 8130, '脉搏跟着节拍加速
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (6, '逆光而行', '江屿', 'images/gao_cover_pop.webp', '流行', '热血,治愈', '学习,通勤', '华语', 2020, 8130, '脉搏跟着节拍加速
 把天空都撞出裂缝
 台灯下摊开一页纸
 把想法慢慢写成字
@@ -142,7 +142,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 此刻我们就是答案
 如果你也听见
 就把这一刻留在心里', 10);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (7, '夜色温柔', '苏见月', 'images/gao_cover_pop.svg', '流行', '温柔,舒缓', '深夜,独处', '华语', 2024, 6980, '你说话时风很轻
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (7, '夜色温柔', '苏见月', 'images/gao_cover_pop.webp', '流行', '温柔,舒缓', '深夜,独处', '华语', 2024, 6980, '你说话时风很轻
 像云落在肩上
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -152,7 +152,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 留给以后的夜晚
 如果你也听见
 就把这一刻留在心里', 4);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (8, '明天见', '何知遥', 'images/gao_cover_pop.svg', '流行', '治愈,轻快', '回忆,旅行', '华语', 2017, 5920, '把疲惫折成纸船
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (8, '明天见', '何知遥', 'images/gao_cover_pop.webp', '流行', '治愈,轻快', '回忆,旅行', '华语', 2017, 5920, '把疲惫折成纸船
 让它顺着急流漂远
 旧照片泛着暖色
 那年夏天还很年轻
@@ -162,7 +162,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 阳光落在旧窗台
 如果你也听见
 就把这一刻留在心里', 4);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (9, '旧木吉他', '周野', 'images/gao_cover_folk.svg', '民谣', '舒缓,孤独', '深夜,独处', '华语', 2016, 7450, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (9, '旧木吉他', '周野', 'images/gao_cover_folk.webp', '民谣', '舒缓,孤独', '深夜,独处', '华语', 2016, 7450, '时间在指尖慢下来
 咖啡凉了也没关系
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -172,7 +172,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 呼吸变得很轻
 如果你也听见
 就把这一刻留在心里', 1);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (10, '山间来信', '沈青禾', 'images/gao_cover_folk.svg', '民谣', '治愈,温柔', '旅行,学习', '华语', 2019, 8320, '把疲惫折成纸船
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (10, '山间来信', '沈青禾', 'images/gao_cover_folk.webp', '民谣', '治愈,温柔', '旅行,学习', '华语', 2019, 8320, '把疲惫折成纸船
 让它顺着急流漂远
 车窗外的风很自由
 下一站还不知道名字
@@ -182,7 +182,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 阳光落在旧窗台
 如果你也听见
 就把这一刻留在心里', 10);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (11, '小镇的雨', '周野', 'images/gao_cover_folk.svg', '民谣', '伤感,舒缓', '雨天,回忆', '华语', 2015, 6870, '路灯把影子拉得很长
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (11, '小镇的雨', '周野', 'images/gao_cover_folk.webp', '民谣', '伤感,舒缓', '雨天,回忆', '华语', 2015, 6870, '路灯把影子拉得很长
 雨点敲着空荡的窗
 雨声替我说完
 所有没说出口的话
@@ -192,7 +192,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 连风都学会了轻声
 如果你也听见
 就把这一刻留在心里', 3);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (12, '南方以南', '沈青禾', 'images/gao_cover_folk.svg', '民谣', '温柔,治愈', '旅行,通勤', '华语', 2021, 7690, '你说话时风很轻
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (12, '南方以南', '沈青禾', 'images/gao_cover_folk.webp', '民谣', '温柔,治愈', '旅行,通勤', '华语', 2021, 7690, '你说话时风很轻
 像云落在肩上
 车窗外的风很自由
 下一站还不知道名字
@@ -202,7 +202,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 留给以后的夜晚
 如果你也听见
 就把这一刻留在心里', 3);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (13, '一路向北的火车', '顾南山', 'images/gao_cover_folk.svg', '民谣', '孤独,舒缓', '旅行,深夜', '华语', 2014, 6130, '房间里只剩钟摆声
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (13, '一路向北的火车', '顾南山', 'images/gao_cover_folk.webp', '民谣', '孤独,舒缓', '旅行,深夜', '华语', 2014, 6130, '房间里只剩钟摆声
 城市睡了而我醒着
 车窗外的风很自由
 下一站还不知道名字
@@ -212,7 +212,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 再一句一句删掉
 如果你也听见
 就把这一刻留在心里', 3);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (14, '老屋门前', '周野', 'images/gao_cover_folk.svg', '民谣', '伤感,治愈', '回忆,独处', '华语', 2018, 5560, '路灯把影子拉得很长
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (14, '老屋门前', '周野', 'images/gao_cover_folk.webp', '民谣', '伤感,治愈', '回忆,独处', '华语', 2018, 5560, '路灯把影子拉得很长
 雨点敲着空荡的窗
 旧照片泛着暖色
 那年夏天还很年轻
@@ -222,7 +222,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 连风都学会了轻声
 如果你也听见
 就把这一刻留在心里', 3);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (15, '麦田与风', '顾南山', 'images/gao_cover_folk.svg', '民谣', '舒缓,轻快', '学习,旅行', '华语', 2020, 6240, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (15, '麦田与风', '顾南山', 'images/gao_cover_folk.webp', '民谣', '舒缓,轻快', '学习,旅行', '华语', 2020, 6240, '时间在指尖慢下来
 咖啡凉了也没关系
 台灯下摊开一页纸
 把想法慢慢写成字
@@ -232,7 +232,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 呼吸变得很轻
 如果你也听见
 就把这一刻留在心里', 10);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (16, '街角节拍', 'KZ小北', 'images/gao_cover_rap.svg', '说唱', '燃,热血', '运动,通勤', '华语', 2022, 9010, '鼓点砸在心口上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (16, '街角节拍', 'KZ小北', 'images/gao_cover_rap.webp', '说唱', '燃,热血', '运动,通勤', '华语', 2022, 9010, '鼓点砸在心口上
 把所有犹豫都烧光
 汗水落在地面上
 心跳比鼓点更响
@@ -242,7 +242,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 只管向前奔跑
 如果你也听见
 就把这一刻留在心里', 6);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (17, '不服来辩', '阿岚', 'images/gao_cover_rap.svg', '说唱', '燃,热血', '运动,独处', '华语', 2021, 8540, '鼓点砸在心口上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (17, '不服来辩', '阿岚', 'images/gao_cover_rap.webp', '说唱', '燃,热血', '运动,独处', '华语', 2021, 8540, '鼓点砸在心口上
 把所有犹豫都烧光
 汗水落在地面上
 心跳比鼓点更响
@@ -252,7 +252,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 只管向前奔跑
 如果你也听见
 就把这一刻留在心里', 6);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (18, '凌晨三点', 'KZ小北', 'images/gao_cover_rap.svg', '说唱', '孤独,伤感', '深夜,回忆', '华语', 2020, 7120, '房间里只剩钟摆声
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (18, '凌晨三点', 'KZ小北', 'images/gao_cover_rap.webp', '说唱', '孤独,伤感', '深夜,回忆', '华语', 2020, 7120, '房间里只剩钟摆声
 城市睡了而我醒着
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -262,7 +262,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 再一句一句删掉
 如果你也听见
 就把这一刻留在心里', 1);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (19, '城市烟火', '阿岚', 'images/gao_cover_rap.svg', '说唱', '轻快,热血', '通勤,旅行', '华语', 2023, 7960, '脚步踩在阳光上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (19, '城市烟火', '阿岚', 'images/gao_cover_rap.webp', '说唱', '轻快,热血', '通勤,旅行', '华语', 2023, 7960, '脚步踩在阳光上
 今天适合去远方
 地铁穿过整座城市
 人群里也有我的故事
@@ -272,7 +272,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 哼着歌就到家了
 如果你也听见
 就把这一刻留在心里', 2);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (20, '押韵日记', '老猫MC', 'images/gao_cover_rap.svg', '说唱', '轻快,治愈', '学习,通勤', '华语', 2018, 6530, '脚步踩在阳光上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (20, '押韵日记', '老猫MC', 'images/gao_cover_rap.webp', '说唱', '轻快,治愈', '学习,通勤', '华语', 2018, 6530, '脚步踩在阳光上
 今天适合去远方
 台灯下摊开一页纸
 把想法慢慢写成字
@@ -282,7 +282,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 哼着歌就到家了
 如果你也听见
 就把这一刻留在心里', 6);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (21, '霓虹脉冲', 'NEBULA', 'images/gao_cover_edm.svg', '电子', '燃,轻快', '运动,深夜', '英语', 2023, 8880, '鼓点砸在心口上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (21, '霓虹脉冲', 'NEBULA', 'images/gao_cover_edm.webp', '电子', '燃,轻快', '运动,深夜', '英语', 2023, 8880, '鼓点砸在心口上
 把所有犹豫都烧光
 汗水落在地面上
 心跳比鼓点更响
@@ -292,7 +292,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 只管向前奔跑
 如果你也听见
 就把这一刻留在心里', 5);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (22, '深空回响', 'NEBULA', 'images/gao_cover_edm.svg', '电子', '舒缓,孤独', '深夜,学习', '英语', 2022, 7420, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (22, '深空回响', 'NEBULA', 'images/gao_cover_edm.webp', '电子', '舒缓,孤独', '深夜,学习', '英语', 2022, 7420, '时间在指尖慢下来
 咖啡凉了也没关系
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -302,7 +302,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 呼吸变得很轻
 如果你也听见
 就把这一刻留在心里', 10);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (23, '电流花园', '陆离', 'images/gao_cover_edm.svg', '电子', '轻快,治愈', '通勤,旅行', '华语', 2021, 6890, '脚步踩在阳光上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (23, '电流花园', '陆离', 'images/gao_cover_edm.webp', '电子', '轻快,治愈', '通勤,旅行', '华语', 2021, 6890, '脚步踩在阳光上
 今天适合去远方
 地铁穿过整座城市
 人群里也有我的故事
@@ -312,7 +312,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 哼着歌就到家了
 如果你也听见
 就把这一刻留在心里', 2);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (24, '午夜频率', '陆离', 'images/gao_cover_edm.svg', '电子', '燃,孤独', '深夜,独处', '华语', 2024, 8150, '鼓点砸在心口上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (24, '午夜频率', '陆离', 'images/gao_cover_edm.webp', '电子', '燃,孤独', '深夜,独处', '华语', 2024, 8150, '鼓点砸在心口上
 把所有犹豫都烧光
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -322,7 +322,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 只管向前奔跑
 如果你也听见
 就把这一刻留在心里', 5);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (25, '失重飞行', 'AURORA-X', 'images/gao_cover_edm.svg', '电子', '舒缓,温柔', '学习,旅行', '英语', 2020, 7020, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (25, '失重飞行', 'AURORA-X', 'images/gao_cover_edm.webp', '电子', '舒缓,温柔', '学习,旅行', '英语', 2020, 7020, '时间在指尖慢下来
 咖啡凉了也没关系
 台灯下摊开一页纸
 把想法慢慢写成字
@@ -332,7 +332,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 呼吸变得很轻
 如果你也听见
 就把这一刻留在心里', 5);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (26, '像素心跳', 'AURORA-X', 'images/gao_cover_edm.svg', '电子', '轻快,热血', '运动,通勤', '英语', 2019, 6340, '脚步踩在阳光上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (26, '像素心跳', 'AURORA-X', 'images/gao_cover_edm.webp', '电子', '轻快,热血', '运动,通勤', '英语', 2019, 6340, '脚步踩在阳光上
 今天适合去远方
 汗水落在地面上
 心跳比鼓点更响
@@ -342,7 +342,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 哼着歌就到家了
 如果你也听见
 就把这一刻留在心里', 5);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (27, '长安旧梦', '云栖', 'images/gao_cover_guofeng.svg', '古风', '温柔,伤感', '回忆,深夜', '华语', 2019, 8560, '你说话时风很轻
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (27, '长安旧梦', '云栖', 'images/gao_cover_guofeng.jpg', '古风', '温柔,伤感', '回忆,深夜', '华语', 2019, 8560, '你说话时风很轻
 像云落在肩上
 旧照片泛着暖色
 那年夏天还很年轻
@@ -352,7 +352,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 留给以后的夜晚
 如果你也听见
 就把这一刻留在心里', 7);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (28, '山河入画', '墨书白', 'images/gao_cover_guofeng.svg', '古风', '热血,舒缓', '旅行,学习', '华语', 2021, 7920, '脉搏跟着节拍加速
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (28, '山河入画', '墨书白', 'images/gao_cover_guofeng.jpg', '古风', '热血,舒缓', '旅行,学习', '华语', 2021, 7920, '脉搏跟着节拍加速
 把天空都撞出裂缝
 车窗外的风很自由
 下一站还不知道名字
@@ -362,7 +362,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 此刻我们就是答案
 如果你也听见
 就把这一刻留在心里', 7);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (29, '青灯小筑', '云栖', 'images/gao_cover_guofeng.svg', '古风', '舒缓,孤独', '深夜,独处', '华语', 2017, 6640, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (29, '青灯小筑', '云栖', 'images/gao_cover_guofeng.jpg', '古风', '舒缓,孤独', '深夜,独处', '华语', 2017, 6640, '时间在指尖慢下来
 咖啡凉了也没关系
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -372,7 +372,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 呼吸变得很轻
 如果你也听见
 就把这一刻留在心里', 7);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (30, '折枝令', '墨书白', 'images/gao_cover_guofeng.svg', '古风', '伤感,温柔', '雨天,回忆', '华语', 2022, 7280, '路灯把影子拉得很长
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (30, '折枝令', '墨书白', 'images/gao_cover_guofeng.jpg', '古风', '伤感,温柔', '雨天,回忆', '华语', 2022, 7280, '路灯把影子拉得很长
 雨点敲着空荡的窗
 雨声替我说完
 所有没说出口的话
@@ -382,7 +382,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 连风都学会了轻声
 如果你也听见
 就把这一刻留在心里', 7);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (31, '江湖未远', '白鹿辞', 'images/gao_cover_guofeng.svg', '古风', '热血,燃', '运动,通勤', '华语', 2023, 8030, '脉搏跟着节拍加速
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (31, '江湖未远', '白鹿辞', 'images/gao_cover_guofeng.jpg', '古风', '热血,燃', '运动,通勤', '华语', 2023, 8030, '脉搏跟着节拍加速
 把天空都撞出裂缝
 汗水落在地面上
 心跳比鼓点更响
@@ -392,7 +392,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 此刻我们就是答案
 如果你也听见
 就把这一刻留在心里', 7);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (32, '逆风少年', '铁皮罐头', 'images/gao_cover_rock.svg', '摇滚', '热血,燃', '运动,通勤', '华语', 2018, 8220, '脉搏跟着节拍加速
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (32, '逆风少年', '铁皮罐头', 'images/gao_cover_rock.webp', '摇滚', '热血,燃', '运动,通勤', '华语', 2018, 8220, '脉搏跟着节拍加速
 把天空都撞出裂缝
 汗水落在地面上
 心跳比鼓点更响
@@ -402,7 +402,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 此刻我们就是答案
 如果你也听见
 就把这一刻留在心里', 8);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (33, '破晓之前', '铁皮罐头', 'images/gao_cover_rock.svg', '摇滚', '燃,孤独', '深夜,独处', '华语', 2020, 7390, '鼓点砸在心口上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (33, '破晓之前', '铁皮罐头', 'images/gao_cover_rock.webp', '摇滚', '燃,孤独', '深夜,独处', '华语', 2020, 7390, '鼓点砸在心口上
 把所有犹豫都烧光
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -412,7 +412,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 只管向前奔跑
 如果你也听见
 就把这一刻留在心里', 1);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (34, '城市废墟', '灰鲸乐队', 'images/gao_cover_rock.svg', '摇滚', '伤感,热血', '回忆,深夜', '华语', 2016, 6580, '路灯把影子拉得很长
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (34, '城市废墟', '灰鲸乐队', 'images/gao_cover_rock.webp', '摇滚', '伤感,热血', '回忆,深夜', '华语', 2016, 6580, '路灯把影子拉得很长
 雨点敲着空荡的窗
 旧照片泛着暖色
 那年夏天还很年轻
@@ -422,7 +422,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 连风都学会了轻声
 如果你也听见
 就把这一刻留在心里', 8);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (35, '不肯低头', '灰鲸乐队', 'images/gao_cover_rock.svg', '摇滚', '燃,热血', '运动,学习', '华语', 2021, 7810, '鼓点砸在心口上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (35, '不肯低头', '灰鲸乐队', 'images/gao_cover_rock.webp', '摇滚', '燃,热血', '运动,学习', '华语', 2021, 7810, '鼓点砸在心口上
 把所有犹豫都烧光
 汗水落在地面上
 心跳比鼓点更响
@@ -432,7 +432,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 只管向前奔跑
 如果你也听见
 就把这一刻留在心里', 8);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (36, '最后一班地铁', '野声', 'images/gao_cover_rock.svg', '摇滚', '孤独,舒缓', '深夜,通勤', '华语', 2019, 6020, '房间里只剩钟摆声
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (36, '最后一班地铁', '野声', 'images/gao_cover_rock.webp', '摇滚', '孤独,舒缓', '深夜,通勤', '华语', 2019, 6020, '房间里只剩钟摆声
 城市睡了而我醒着
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -442,7 +442,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 再一句一句删掉
 如果你也听见
 就把这一刻留在心里', 2);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (37, '蓝调午夜', 'Miles 蓝', 'images/gao_cover_jazz.svg', '爵士', '舒缓,温柔', '深夜,独处', '英语', 2015, 5890, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (37, '蓝调午夜', 'Miles 蓝', 'images/gao_cover_jazz.webp', '爵士', '舒缓,温柔', '深夜,独处', '英语', 2015, 5890, '时间在指尖慢下来
 咖啡凉了也没关系
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -452,7 +452,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 呼吸变得很轻
 如果你也听见
 就把这一刻留在心里', 9);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (38, '雨后的钢琴', '林小满', 'images/gao_cover_jazz.svg', '爵士', '治愈,舒缓', '雨天,学习', '华语', 2020, 6470, '把疲惫折成纸船
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (38, '雨后的钢琴', '林小满', 'images/gao_cover_jazz.webp', '爵士', '治愈,舒缓', '雨天,学习', '华语', 2020, 6470, '把疲惫折成纸船
 让它顺着急流漂远
 雨声替我说完
 所有没说出口的话
@@ -462,7 +462,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 阳光落在旧窗台
 如果你也听见
 就把这一刻留在心里', 10);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (39, '慢半拍', '林小满', 'images/gao_cover_jazz.svg', '爵士', '轻快,温柔', '通勤,旅行', '华语', 2022, 6210, '脚步踩在阳光上
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (39, '慢半拍', '林小满', 'images/gao_cover_jazz.webp', '爵士', '轻快,温柔', '通勤,旅行', '华语', 2022, 6210, '脚步踩在阳光上
 今天适合去远方
 地铁穿过整座城市
 人群里也有我的故事
@@ -472,7 +472,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 哼着歌就到家了
 如果你也听见
 就把这一刻留在心里', 9);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (40, '老唱片', 'Miles 蓝', 'images/gao_cover_jazz.svg', '爵士', '舒缓,孤独', '回忆,深夜', '英语', 2013, 5340, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (40, '老唱片', 'Miles 蓝', 'images/gao_cover_jazz.webp', '爵士', '舒缓,孤独', '回忆,深夜', '英语', 2013, 5340, '时间在指尖慢下来
 咖啡凉了也没关系
 旧照片泛着暖色
 那年夏天还很年轻
@@ -482,7 +482,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 呼吸变得很轻
 如果你也听见
 就把这一刻留在心里', 1);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (41, '微醺时刻', '顾南山', 'images/gao_cover_jazz.svg', '爵士', '温柔,轻快', '独处,旅行', '华语', 2021, 5960, '你说话时风很轻
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (41, '微醺时刻', '顾南山', 'images/gao_cover_jazz.webp', '爵士', '温柔,轻快', '独处,旅行', '华语', 2021, 5960, '你说话时风很轻
 像云落在肩上
 房间安静得刚刚好
 我和自己聊了一整晚
@@ -492,7 +492,7 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 留给以后的夜晚
 如果你也听见
 就把这一刻留在心里', 9);
-INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (42, '深夜电台', '林小满', 'images/gao_cover_jazz.svg', '爵士', '舒缓,治愈', '深夜,学习', '华语', 2023, 6710, '时间在指尖慢下来
+INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, language, year, popularity, lyric, playlist_id) VALUES (42, '深夜电台', '林小满', 'images/gao_cover_jazz.webp', '爵士', '舒缓,治愈', '深夜,学习', '华语', 2023, 6710, '时间在指尖慢下来
 咖啡凉了也没关系
 凌晨的街没有回声
 屏幕的光照着侧脸
@@ -505,20 +505,20 @@ INSERT INTO gao_song (id, title, artist, cover, genre, mood_tags, scene_tags, la
 
 -- 测试数据：用户 15 条（1 位管理员，注册时间分布在近 7 天，供仪表盘折线图使用）
 INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (1, 'admin', 'e673f983ce0aada9be1afc7c96880413:9e2689c6f7ba7a47356591fa7d0d0d1129cc046bd5641decdd6674dac7ccacff9dffe12b5a561b258f3b485970161d7b16848c23cce59433d9d0086b63f0562a', '平台管理员', 'images/gao_avatar_admin.svg', 'admin', DATE_SUB(NOW(), INTERVAL 0 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (2, 'gzk', '50a1134eeb8f882de813220fe3bac651:e22dff6e505639b0facdbee81bc1570ed8c97758720d884f080e03cf458f925211e852083f2c055f881e722cf801412040303f2e5bcfd8e60cb28a98a6181edf', '高梓括', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 1 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (3, 'user01', 'd328687ff57b9bae222223c068eb1eda:0b09cf640e61a518dbefccdf0afb1ab2c2fe9eb4c735ad518b32c72bf9d731ffac55378224999f513d539e02a557408c2919aee522950dd77484e0d5b6a4c26f', '听歌的01', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 2 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (4, 'user02', 'df2db9080b83ce27a812826d235537d7:3869013261f0b577270f80996bd7b5bb3982455e541a8839b89be857cc29436e1d258dffcfe11958bbfa8206b9275b6b3e1b12a418d6d8cae447f4e763df202e', '听歌的02', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 3 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (5, 'user03', '141bd957a6ce968783e1e6a18f2b6936:3042bf38733a70fdfbad866f91bd5303630e7dbbe683c066104a6401de9afd4e4cd6c72bcc666c1b5d03c9604e1f91afc44c7a4a8a37953db5f5a4fcb6dd8f8f', '听歌的03', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 4 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (6, 'user04', '81ec7dddc630848e75a1a916af135596:6544558051498ddc18cdc6d6cc0b1ad17490415c1e13aa943630a36b1e3c6fd6a411e10d055e10da6cd5f75b61ff265a3400d29d687b730fb137dec2f785d421', '听歌的04', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 5 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (7, 'user05', '62695b0c9e9bfdedf6e1bf8f5f781d38:63a638729f5046981a65c11df88f6579c373a0852f423a4e43af02d61c0635de48626f6a905f588d040dc6c12bce46f642ba064c0ba5a4263dd3cf38cd187d4f', '听歌的05', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 6 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (8, 'user06', 'e26a0c5e2bacbb7f7c07f1bca4f8159c:f55f709268a432d0091b5b3d3f65ab2822a45ddaa013644aee21ab5f250064ccc5ea3b710df4968293aa80b5e745ffec4f8cf4b93b3ba4d619585b7cc7018cf5', '听歌的06', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 0 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (9, 'user07', '244eabd5b56024a93a2c48825771b469:e29aed9faea00d5dd9639a382f7329a1638c5d597f70f8d4ef0da85cb9dba265b6d428b5f50299be6c3f64325c266b8442735efb91bb21b28592e0853673a420', '听歌的07', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 1 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (10, 'user08', 'eeb4c8a12639e10f7a129af92a9fd81b:5f419b625f4445146a652a3757547f898b4747fcdc62eea22420b6cc263a6e5ba58d3ee907ff786827ef78301d432d60313b2dbc4d70cc20c8e068103aec6fc1', '听歌的08', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 2 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (11, 'user09', '66238536a19e89f2b8ec1268bca4e324:d071ccff052729e2a19a3831a88381e52fa793c45a08df0eb90383618736481d63866b6d914df48e32a07efd81f0bff15586700d345549fb108e90724243bb18', '听歌的09', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 3 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (12, 'user10', '1293f0637a167d20489f1c0014a609e2:7134ece0aacc6bee569583285a3ed064f76484ead4a7612a4099243499296c2248b2900ea5d930c5668597faf0de12bfa1c6c3b0817db0277e5873a37bdeca6e', '听歌的10', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 4 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (13, 'user11', 'a6851098eb6e89df95f82ec8a29e507c:9410190d1d56f88ca7c03b6b296c1f4508d1712671fb4fc160166e345909d9c06dfbeaa572cf7c72eadd8ff94e5eb5aa2ec19a1a64c769703a4cbb37a71554d0', '听歌的11', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 5 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (14, 'user12', '812a37eaa95bc20bed80a81258a82b55:3ad023bfef8c4020a8008df20ebedf0423b9899e8dc157144fd51d835785189802acad2e2c0b74156cef89ff02cde0dc78b953f1ca2e8241c8bd7f255d521ffc', '听歌的12', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 6 DAY));
-INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (15, 'user13', '447a393b5622f2cbce9f1ed4654fd974:ecfffafc2a7bef48a654bb31c60bb9a8e031ac4bc43cfffa7c5b2ca69cf55bc23835e8326b025d934759e78558a6b9098472657e442993c1ae8d55b00f0572dc', '听歌的13', 'images/gao_avatar.svg', 'user', DATE_SUB(NOW(), INTERVAL 0 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (2, 'gzk', '50a1134eeb8f882de813220fe3bac651:e22dff6e505639b0facdbee81bc1570ed8c97758720d884f080e03cf458f925211e852083f2c055f881e722cf801412040303f2e5bcfd8e60cb28a98a6181edf', '高梓括', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 1 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (3, 'user01', 'd328687ff57b9bae222223c068eb1eda:0b09cf640e61a518dbefccdf0afb1ab2c2fe9eb4c735ad518b32c72bf9d731ffac55378224999f513d539e02a557408c2919aee522950dd77484e0d5b6a4c26f', '听歌的01', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 2 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (4, 'user02', 'df2db9080b83ce27a812826d235537d7:3869013261f0b577270f80996bd7b5bb3982455e541a8839b89be857cc29436e1d258dffcfe11958bbfa8206b9275b6b3e1b12a418d6d8cae447f4e763df202e', '听歌的02', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 3 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (5, 'user03', '141bd957a6ce968783e1e6a18f2b6936:3042bf38733a70fdfbad866f91bd5303630e7dbbe683c066104a6401de9afd4e4cd6c72bcc666c1b5d03c9604e1f91afc44c7a4a8a37953db5f5a4fcb6dd8f8f', '听歌的03', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 4 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (6, 'user04', '81ec7dddc630848e75a1a916af135596:6544558051498ddc18cdc6d6cc0b1ad17490415c1e13aa943630a36b1e3c6fd6a411e10d055e10da6cd5f75b61ff265a3400d29d687b730fb137dec2f785d421', '听歌的04', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 5 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (7, 'user05', '62695b0c9e9bfdedf6e1bf8f5f781d38:63a638729f5046981a65c11df88f6579c373a0852f423a4e43af02d61c0635de48626f6a905f588d040dc6c12bce46f642ba064c0ba5a4263dd3cf38cd187d4f', '听歌的05', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 6 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (8, 'user06', 'e26a0c5e2bacbb7f7c07f1bca4f8159c:f55f709268a432d0091b5b3d3f65ab2822a45ddaa013644aee21ab5f250064ccc5ea3b710df4968293aa80b5e745ffec4f8cf4b93b3ba4d619585b7cc7018cf5', '听歌的06', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 0 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (9, 'user07', '244eabd5b56024a93a2c48825771b469:e29aed9faea00d5dd9639a382f7329a1638c5d597f70f8d4ef0da85cb9dba265b6d428b5f50299be6c3f64325c266b8442735efb91bb21b28592e0853673a420', '听歌的07', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 1 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (10, 'user08', 'eeb4c8a12639e10f7a129af92a9fd81b:5f419b625f4445146a652a3757547f898b4747fcdc62eea22420b6cc263a6e5ba58d3ee907ff786827ef78301d432d60313b2dbc4d70cc20c8e068103aec6fc1', '听歌的08', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 2 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (11, 'user09', '66238536a19e89f2b8ec1268bca4e324:d071ccff052729e2a19a3831a88381e52fa793c45a08df0eb90383618736481d63866b6d914df48e32a07efd81f0bff15586700d345549fb108e90724243bb18', '听歌的09', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 3 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (12, 'user10', '1293f0637a167d20489f1c0014a609e2:7134ece0aacc6bee569583285a3ed064f76484ead4a7612a4099243499296c2248b2900ea5d930c5668597faf0de12bfa1c6c3b0817db0277e5873a37bdeca6e', '听歌的10', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 4 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (13, 'user11', 'a6851098eb6e89df95f82ec8a29e507c:9410190d1d56f88ca7c03b6b296c1f4508d1712671fb4fc160166e345909d9c06dfbeaa572cf7c72eadd8ff94e5eb5aa2ec19a1a64c769703a4cbb37a71554d0', '听歌的11', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 5 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (14, 'user12', '812a37eaa95bc20bed80a81258a82b55:3ad023bfef8c4020a8008df20ebedf0423b9899e8dc157144fd51d835785189802acad2e2c0b74156cef89ff02cde0dc78b953f1ca2e8241c8bd7f255d521ffc', '听歌的12', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 6 DAY));
+INSERT INTO gao_user (id, username, password, nickname, avatar, role, created_at) VALUES (15, 'user13', '447a393b5622f2cbce9f1ed4654fd974:ecfffafc2a7bef48a654bb31c60bb9a8e031ac4bc43cfffa7c5b2ca69cf55bc23835e8326b025d934759e78558a6b9098472657e442993c1ae8d55b00f0572dc', '听歌的13', 'images/gao_avatar.webp', 'user', DATE_SUB(NOW(), INTERVAL 0 DAY));
 
 -- 测试数据：收藏记录（按流派分簇，保证 Jaccard 相似度有区分度）
 INSERT INTO gao_like (user_id, song_id, created_at) VALUES (2, 1, DATE_SUB(NOW(), INTERVAL 0 DAY));

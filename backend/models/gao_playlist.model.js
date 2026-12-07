@@ -59,7 +59,7 @@ async function gaoCreate(gaoData) {
   const [gaoResult] = await gaoPool.query(
     'INSERT INTO gao_playlist (name, cover, description, category, play_count) VALUES (?, ?, ?, ?, ?)',
     [
-      gaoData.name, gaoData.cover || 'images/gao_cover_pop.svg',
+      gaoData.name, gaoData.cover || 'images/gao_cover_pop.webp',
       gaoData.description || '', gaoData.category || '流行',
       Number(gaoData.play_count) || 0
     ]
@@ -71,7 +71,7 @@ async function gaoUpdate(gaoId, gaoData) {
   const [gaoResult] = await gaoPool.query(
     'UPDATE gao_playlist SET name = ?, cover = ?, description = ?, category = ?, play_count = ? WHERE id = ?',
     [
-      gaoData.name, gaoData.cover || 'images/gao_cover_pop.svg',
+      gaoData.name, gaoData.cover || 'images/gao_cover_pop.webp',
       gaoData.description || '', gaoData.category || '流行',
       Number(gaoData.play_count) || 0, gaoId
     ]
