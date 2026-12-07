@@ -256,21 +256,6 @@ function gaoInitChannels() {
   gaoOnScroll();
 }
 
-/* ---------------- 侧边抽屉 ---------------- */
-function gaoInitDrawer() {
-  const gaoDrawer = document.getElementById('gao_drawer');
-  const gaoMenuBtn = document.getElementById('gao_menu_btn');
-  const gaoMask = document.getElementById('gao_drawer_mask');
-  if (!gaoDrawer || !gaoMenuBtn) return;
-
-  const gaoToggle = (gaoOpen) => gaoDrawer.classList.toggle('gao_drawer_open', gaoOpen);
-  gaoMenuBtn.addEventListener('click', () => gaoToggle(true));
-  if (gaoMask) gaoMask.addEventListener('click', () => gaoToggle(false));
-  document.addEventListener('keydown', (gaoEvent) => {
-    if (gaoEvent.key === 'Escape') gaoToggle(false);
-  });
-}
-
 /* ---------------- 数据加载 ---------------- */
 async function gaoLoadHomeData() {
   const [gaoPlaylistRes, gaoSongRes] = await Promise.all([
@@ -310,6 +295,5 @@ async function gaoLoadHomeData() {
 document.addEventListener('DOMContentLoaded', () => {
   gaoRenderGrid();
   gaoInitChannels();
-  gaoInitDrawer();
   gaoLoadHomeData();
 });

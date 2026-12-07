@@ -1677,16 +1677,6 @@ body[data-gao-player="on"] .gao_app {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
 }
 
-.gao_home_menu {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  font-size: 22px;
-  color: #2b2b2b;
-  flex-shrink: 0;
-}
 
 .gao_home_channels {
   flex: 1;
@@ -2407,106 +2397,6 @@ body[data-gao-player="on"] .gao_app {
 
 .gao_tab_avatar.gao_tab_active .gao_home_avatar {
   box-shadow: 0 0 0 2px rgba(194, 12, 12, 0.35);
-}
-
-/* ----- 侧边抽屉 ----- */
-.gao_drawer {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  z-index: 60;
-  width: 100%;
-  max-width: 420px;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.gao_drawer_mask {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.42);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.gao_drawer_panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  width: 76%;
-  padding: 22px 18px;
-  overflow-y: auto;
-  background: #fff;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.14);
-  transform: translateX(-104%);
-  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0.28, 1);
-}
-
-.gao_drawer_open {
-  pointer-events: auto;
-}
-
-.gao_drawer_open .gao_drawer_mask {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.gao_drawer_open .gao_drawer_panel {
-  transform: translateX(0);
-}
-
-.gao_drawer_user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #f2f2f5;
-}
-
-.gao_drawer_avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid #eee;
-}
-
-.gao_drawer_name {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1f1f1f;
-}
-
-.gao_drawer_login {
-  font-size: 12px;
-  color: var(--gao_red);
-}
-
-.gao_drawer_item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 2px;
-  font-size: 14.5px;
-  color: #2b2b2b;
-  border-bottom: 1px solid #f7f7f9;
-}
-
-.gao_drawer_item .gao_iconfont {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-  color: #55555e;
-}
-
-.gao_drawer_foot {
-  margin-top: 18px;
-  font-size: 11px;
-  line-height: 1.7;
-  color: #b4b4bc;
 }
 
 /* ========== 22. 全屏播放页 ========== */
