@@ -52,7 +52,7 @@ async function gaoGenerate() {
   const gaoResult = await gaoPost('/api/llm/playlist', { description: gaoText }, { gaoSilent401: true });
 
   gaoBtn.disabled = false;
-  gaoBtn.innerHTML = '<svg class="gao_icon" aria-hidden="true"><use href="#gao-icon-sparkle"></use></svg>生成我的歌单';
+  gaoBtn.innerHTML = '<i class="gao_iconfont gao_iconfont_sparkle" aria-hidden="true"></i>生成我的歌单';
 
   if (gaoResult.code !== 0) {
     gaoErrorBox.textContent = gaoResult.msg;

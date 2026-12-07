@@ -104,12 +104,6 @@ button {
   color: var(--gao_text_sub);
 }
 
-.gao_icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
 .gao_icon_lg {
   width: 26px;
   height: 26px;
@@ -1679,7 +1673,71 @@ button {
   color: var(--gao_text_light);
 }
 
-/* ========== 19. 小屏适配 ========== */
+/* ========== 19. iconfont 字体图标（本地 webfont，无 CDN） ==========
+ * 字形来源：Font Awesome Free（Icons: CC BY 4.0 / Fonts: SIL OFL 1.1）
+ * 字体文件：frontend/fonts/gao_iconfont.woff2，类名统一 gao_iconfont_* 前缀
+ */
+@font-face {
+  font-family: "gao_iconfont";
+  src: url("../fonts/gao_iconfont.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+.gao_iconfont {
+  font-family: "gao_iconfont";
+  font-style: normal;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gao_iconfont.gao_icon_lg {
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+}
+
+.gao_iconfont.gao_empty_icon {
+  font-size: 54px;
+  width: 54px;
+  height: 54px;
+  color: #d4d4dc;
+}
+
+.gao_iconfont.gao_cell_arrow {
+  color: var(--gao_text_light);
+}
+
+.gao_iconfont_home:before { content: "\f015"; }
+.gao_iconfont_search:before { content: "\f002"; }
+.gao_iconfont_user:before { content: "\f007"; }
+.gao_iconfont_music:before { content: "\f001"; }
+.gao_iconfont_play:before { content: "\f04b"; }
+.gao_iconfont_pause:before { content: "\f04c"; }
+.gao_iconfont_heart:before { content: "\f004"; }
+.gao_iconfont_sparkle:before { content: "\e2ca"; }
+.gao_iconfont_back:before { content: "\f053"; }
+.gao_iconfont_list:before { content: "\f03a"; }
+.gao_iconfont_chart:before { content: "\f201"; }
+.gao_iconfont_plus:before { content: "+"; }
+.gao_iconfont_edit:before { content: "\f304"; }
+.gao_iconfont_trash:before { content: "\f1f8"; }
+.gao_iconfont_logout:before { content: "\f2f5"; }
+.gao_iconfont_clock:before { content: "\f017"; }
+.gao_iconfont_arrow-right:before { content: "\f061"; }
+.gao_iconfont_close:before { content: "\f00d"; }
+.gao_iconfont_database:before { content: "\f1c0"; }
+
+/* ========== 20. 小屏适配 ========== */
 @media (max-width: 720px) {
   .gao_admin_sidebar {
     position: relative;

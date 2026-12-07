@@ -104,7 +104,8 @@ function gaoFmtCount(gaoNum) {
 }
 
 function gaoIcon(gaoId, gaoClass) {
-  return '<svg class="gao_icon ' + (gaoClass || '') + '" aria-hidden="true"><use href="#' + gaoId + '"></use></svg>';
+  const gaoName = String(gaoId).replace('gao-icon-', '');
+  return '<i class="gao_iconfont gao_iconfont_' + gaoName + ' ' + (gaoClass || '') + '" aria-hidden="true"></i>';
 }
 
 function gaoToast(gaoMsg) {
@@ -162,16 +163,6 @@ function gaoPlaylistHTML(gaoPlaylist) {
 }
 
 /* ---------------- 页面公共初始化 ---------------- */
-function gaoInitSprite() {
-  fetch(gaoBase + 'images/gao_icons.svg')
-    .then((gaoRes) => gaoRes.text())
-    .then((gaoText) => {
-      if (document.getElementById('gao_sprite')) return;
-      document.body.insertAdjacentHTML('afterbegin', gaoText.replace('<svg ', '<svg id="gao_sprite" '));
-    })
-    .catch((gaoError) => console.error('图标雪碧图加载失败：', gaoError));
-}
-
 function gaoInitScroll() {
   const gaoHeader = document.querySelector('.gao_header');
   const gaoApp = document.querySelector('.gao_app');
@@ -213,7 +204,6 @@ function gaoInitUserEntry() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  gaoInitSprite();
   gaoInitScroll();
   gaoInitTabs();
   gaoInitUserEntry();

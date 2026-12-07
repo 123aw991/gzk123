@@ -36,7 +36,7 @@ function gaoRenderSidebar(gaoActive) {
     gaoAdminMenu.map((gaoItem) =>
       '<a class="gao_admin_nav_item ' + (gaoItem.gaoId === gaoActive ? 'gao_admin_nav_active' : '') +
       '" href="' + gaoItem.gaoHref + '">' +
-      '<svg class="gao_icon" aria-hidden="true"><use href="#' + gaoItem.gaoIcon + '"></use></svg>' +
+      '<i class="gao_iconfont gao_iconfont_' + gaoItem.gaoIcon.replace('gao-icon-', '') + '" aria-hidden="true"></i>' +
       gaoItem.gaoName + '</a>'
     ).join('') +
     '</nav>' +
@@ -57,7 +57,6 @@ function gaoRenderSidebar(gaoActive) {
 }
 
 function gaoAdminInit(gaoActive) {
-  gaoInitSprite();
   if (!gaoAdminGuard()) return false;
   gaoRenderSidebar(gaoActive);
   return true;

@@ -153,3 +153,13 @@ AI 歌单生成页要能真的工作，调用 SiliconFlow 的大模型解析自�
 产出与修改：确认 backend/.env 的 LLM_API_KEY 已配置并重启服务；实测该模型带 reasoning 过程，首包超过 15 秒导致超时兜底，遂把 LLM 请求超时放宽到 45 秒并限制 max_tokens=900；重新请求 /api/llm/playlist 返回 source=llm，标签由大模型解析（电子/舒缓/深夜），前端标签区显示"大模型解析"。
 
 大模型名称：DeepSeek-V4.1-Flash
+
+## 2026-12-07（第十六次）
+
+提示词全文：
+
+我希望文件中的图标是从 iconfont中获取的
+
+产出与修改：把原 SVG 雪碧图方案整体替换为本地 iconfont 字体图标：引入字体文件 frontend/fonts/gao_iconfont.woff2，在 gaozikuo.css 第 19 节写 @font-face 与 19 个 gao_iconfont_* 类名；全站 67 处图标标记由 svg+use 改为 <i class="gao_iconfont …">，公共函数 gaoIcon() 同步改造；删除 images/gao_icons.svg 与雪碧图注入逻辑；更新 about.html 图标说明与 readme 图标章节。浏览器验证：字体 status=loaded，首页 27 个、关于页 15 个图标可见，无 Console 报错。
+
+大模型名称：DeepSeek-V4.1-Flash
