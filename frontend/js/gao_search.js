@@ -98,7 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
   ).join('');
 
   const gaoInput = document.getElementById('gao_search_input');
-  gaoInput.focus();
+  const gaoUrlKw = gaoQuery('kw');
+  if (gaoUrlKw) {
+    gaoDoSearch(gaoUrlKw);
+  } else {
+    gaoInput.focus();
+  }
 
   document.getElementById('gao_search_btn').addEventListener('click', () => gaoDoSearch(gaoInput.value));
   gaoInput.addEventListener('keydown', (gaoEvent) => {

@@ -36,7 +36,7 @@
 ├─ gaozikuo_prompt.md            # 提示词记录（追加写入）
 ├─ run.bat                       # 一键启动
 ├─ frontend/                     # 前台（9 页 + 数据库测试页）
-│  ├─ index.html                 # 首页：频道 Tab、热歌轮播、快捷宫格、甄选歌单、时刻有音乐、新歌新碟、排行榜、悬浮播放条
+│  ├─ index.html                 # 首页：频道 Tab、新歌首发轮播、快捷宫格、甄选歌单、新歌新碟、排行榜、时刻有音乐、云村出品、宝藏音乐人
 │  ├─ list.html                  # 分类列表 / 歌单详情（?genre= / ?playlist=）
 │  ├─ detail.html                # 歌曲详情（?id=，歌词 + 相关推荐 + 收藏）
 │  ├─ login.html                 # 登录（图形验证码）

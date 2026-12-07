@@ -184,7 +184,6 @@ function gaoPlayerBarHTML() {
     '  </a>' +
     '  <a class="gao_player_text" href="player.html">' +
     '    <span class="gao_player_title" id="gao_player_title">选择一首歌开始播放</span>' +
-    '    <span class="gao_player_artist" id="gao_player_artist">云音乐 · 演示播放</span>' +
     '  </a>' +
     '  <button class="gao_player_btn" id="gao_player_btn" type="button" aria-label="播放或暂停">' +
     '    <i class="gao_iconfont gao_iconfont_play" id="gao_player_icon" aria-hidden="true"></i>' +
@@ -225,12 +224,8 @@ function gaoPlayerRender() {
   if (gaoSong) {
     const gaoCover = document.getElementById('gao_player_cover');
     const gaoTitle = document.getElementById('gao_player_title');
-    const gaoArtist = document.getElementById('gao_player_artist');
     if (gaoCover) gaoCover.src = gaoSong.cover || gaoGenreCover[gaoSong.genre] || 'images/gao_cover_pop.svg';
-    if (gaoTitle) gaoTitle.textContent = gaoSong.title || '';
-    if (gaoArtist) {
-      gaoArtist.textContent = (gaoSong.artist || '未知歌手') + (gaoSong.genre ? ' · ' + gaoSong.genre : '');
-    }
+    if (gaoTitle) gaoTitle.textContent = (gaoSong.title || '') + ' - ' + (gaoSong.artist || '未知歌手');
   }
   const gaoIconEl = document.getElementById('gao_player_icon');
   if (gaoIconEl) {
