@@ -1,4 +1,4 @@
-<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,114 +9,188 @@
   <link rel="stylesheet" href="css/gaozikuo.css">
 </head>
 <body data-gao-page="index" data-gao-player="on">
-  <div class="gao_app gao_home_app">
-    <header class="gao_home_header">
-      <a class="gao_pc_logo" href="index.html">云音乐</a>
-      <nav class="gao_home_channels" aria-label="频道切换">
-        <button class="gao_home_channel gao_home_channel_active" type="button" data-gao-jump="top">推荐</button>
-        <button class="gao_home_channel" type="button" data-gao-jump="new">音乐</button>
-        <button class="gao_home_channel" type="button" data-gao-jump="playlist">歌单</button>
-        <a class="gao_home_channel" href="ai-playlist.html">AI 歌单</a>
-        <a class="gao_home_channel" href="about.html">关于</a>
-      </nav>
-      <a class="gao_home_search" href="search.html" aria-label="搜索歌曲">
-        <i class="gao_iconfont gao_iconfont_search gao_icon_lg" aria-hidden="true"></i>
+  <div class="gao_pc_home">
+    <!-- ========== 左侧固定侧边栏 ========== -->
+    <aside class="gao_pc_sidebar" aria-label="主导航">
+      <a class="gao_pc_logo" href="index.html">
+        <img class="gao_pc_logo_img" src="images/gao_logo.svg" alt="云音乐">
+        <span class="gao_pc_logo_text">云音乐</span>
       </a>
+
+      <nav class="gao_pc_nav">
+        <a class="gao_pc_nav_item gao_pc_nav_active" href="index.html">
+          <i class="gao_iconfont gao_iconfont_home" aria-hidden="true"></i><span>推荐</span>
+        </a>
+        <a class="gao_pc_nav_item" href="list.html">
+          <i class="gao_iconfont gao_iconfont_sparkle" aria-hidden="true"></i><span>精选</span>
+        </a>
+        <a class="gao_pc_nav_item" href="list.html?genre=%E8%AF%B4%E5%94%B1">
+          <i class="gao_iconfont gao_iconfont_music" aria-hidden="true"></i><span>播客</span>
+        </a>
+        <a class="gao_pc_nav_item" href="player.html">
+          <i class="gao_iconfont gao_iconfont_play" aria-hidden="true"></i><span>漫游</span>
+        </a>
+        <a class="gao_pc_nav_item" href="profile.html">
+          <i class="gao_iconfont gao_iconfont_heart" aria-hidden="true"></i><span>关注</span>
+        </a>
+      </nav>
+
+      <div class="gao_pc_group">
+        <div class="gao_pc_group_head"><span>我的</span></div>
+        <a class="gao_pc_sub" href="profile.html">
+          <i class="gao_iconfont gao_iconfont_heart" aria-hidden="true"></i><span>我喜欢的音乐</span>
+        </a>
+        <a class="gao_pc_sub" href="player.html">
+          <i class="gao_iconfont gao_iconfont_clock" aria-hidden="true"></i><span>最近播放</span>
+        </a>
+        <a class="gao_pc_sub" href="list.html">
+          <i class="gao_iconfont gao_iconfont_music" aria-hidden="true"></i><span>我的播客</span>
+        </a>
+        <a class="gao_pc_sub" href="about.html">
+          <i class="gao_iconfont gao_iconfont_list" aria-hidden="true"></i><span>更多</span>
+        </a>
+      </div>
+
+      <div class="gao_pc_group">
+        <div class="gao_pc_group_head">
+          <span>创建的歌单</span>
+          <button class="gao_pc_plus" type="button" id="gao_pc_add" aria-label="创建歌单">
+            <i class="gao_iconfont gao_iconfont_plus" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="gao_pc_group_list" id="gao_pc_my_playlists">
+          <div class="gao_pc_group_tip">加载中…</div>
+        </div>
+      </div>
+
+      <div class="gao_pc_group">
+        <div class="gao_pc_group_head"><span>收藏的歌单</span></div>
+        <div class="gao_pc_group_list" id="gao_pc_fav_playlists">
+          <div class="gao_pc_group_tip">加载中…</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== 顶部栏 ========== -->
+    <header class="gao_pc_topbar">
+      <form class="gao_pc_search" id="gao_pc_search" action="search.html" method="get">
+        <i class="gao_iconfont gao_iconfont_search gao_pc_search_icon" aria-hidden="true"></i>
+        <input class="gao_pc_search_input" id="gao_pc_search_input" type="search" name="kw"
+               placeholder="搜过去的风" autocomplete="off" aria-label="搜索歌曲">
+        <button class="gao_pc_search_mic" type="submit" aria-label="搜索">
+          <i class="gao_iconfont gao_iconfont_music" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="gao_pc_topbar_right">
+        <a class="gao_pc_user" href="login.html" data-gao-user-link>
+          <img class="gao_pc_avatar" src="images/gao_avatar.webp" alt="我的头像">
+          <span class="gao_pc_username" data-gao-user-name>未登录</span>
+        </a>
+        <span class="gao_pc_vip">VIP</span>
+        <a class="gao_pc_iconbtn" href="login.html" title="消息" aria-label="消息">
+          <i class="gao_iconfont gao_iconfont_edit" aria-hidden="true"></i>
+        </a>
+        <a class="gao_pc_iconbtn" href="profile.html" title="我的收藏" aria-label="我的收藏">
+          <i class="gao_iconfont gao_iconfont_heart" aria-hidden="true"></i>
+        </a>
+        <button class="gao_pc_iconbtn" type="button" id="gao_pc_theme" title="主题" aria-label="主题">
+          <i class="gao_iconfont gao_iconfont_sparkle" aria-hidden="true"></i>
+        </button>
+        <a class="gao_pc_iconbtn" href="about.html" title="设置" aria-label="设置">
+          <i class="gao_iconfont gao_iconfont_list" aria-hidden="true"></i>
+        </a>
+      </div>
     </header>
 
-    <main class="gao_home_main">
-      <section class="gao_home_banner" id="gao_banner" aria-label="新歌首发轮播">
-        <div class="gao_home_banner_track" id="gao_banner_track">
-          <div class="gao_loading"><span class="gao_spinner"></span>推荐加载中…</div>
-        </div>
-        <div class="gao_home_dots" id="gao_home_dots"></div>
-        <span class="gao_home_banner_chip">新歌首发</span>
+    <!-- ========== 主内容区 ========== -->
+    <main class="gao_pc_main">
+      <!-- 1. 每日推荐（7 张竖卡） -->
+      <section class="gao_pc_block gao_pc_block_first" aria-label="每日推荐">
+        <div class="gao_pc_daily" id="gao_pc_daily"></div>
       </section>
 
-      <nav class="gao_home_grid" id="gao_home_grid" aria-label="快捷入口"></nav>
-
-      <section class="gao_home_section" id="gao_sec_playlist">
-        <div class="gao_home_head">
-          <h2 class="gao_home_title">甄选歌单</h2>
+      <!-- 2. 推荐歌单 -->
+      <section class="gao_pc_block" aria-label="推荐歌单">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">推荐歌单<i class="gao_pc_chev" aria-hidden="true">›</i></h2>
+          <button class="gao_pc_refresh" type="button" id="gao_pc_refresh" aria-label="换一批">
+            <i class="gao_iconfont gao_iconfont_sparkle" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="gao_home_scroll" id="gao_home_playlists">
-          <div class="gao_loading"><span class="gao_spinner"></span>歌单加载中…</div>
+        <div class="gao_pc_grid10" id="gao_pc_recommend">
+          <div class="gao_pc_tip">加载中…</div>
         </div>
       </section>
 
-      <section class="gao_home_section" id="gao_sec_new">
-        <div class="gao_home_head">
-          <h2 class="gao_home_title">新歌新碟<i class="gao_home_chev" aria-hidden="true">›</i></h2>
-          <a class="gao_home_more" href="list.html">全部</a>
+      <!-- 3. 精选活动 -->
+      <section class="gao_pc_block" aria-label="精选活动">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">精选活动</h2>
         </div>
-        <div id="gao_home_new"></div>
+        <div class="gao_pc_activities" id="gao_pc_activities"></div>
       </section>
 
-      <section class="gao_home_section">
-        <div class="gao_home_head">
-          <h2 class="gao_home_title">排行榜<i class="gao_home_chev" aria-hidden="true">›</i></h2>
-          <a class="gao_home_more" href="list.html">全部</a>
+      <!-- 4. 榜单精选 -->
+      <section class="gao_pc_block" aria-label="榜单精选">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">榜单精选<i class="gao_pc_chev" aria-hidden="true">›</i></h2>
+          <a class="gao_pc_more" href="list.html">更多</a>
         </div>
-        <div class="gao_home_scroll" id="gao_home_rank"></div>
+        <div class="gao_pc_ranks" id="gao_pc_ranks"></div>
       </section>
 
-      <section class="gao_home_section">
-        <div class="gao_home_head">
-          <h2 class="gao_home_title">时刻有音乐</h2>
-          <a class="gao_home_more" href="list.html">更多</a>
+      <!-- 5. 最近常听 -->
+      <section class="gao_pc_block" aria-label="最近常听">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">最近常听</h2>
         </div>
-        <div class="gao_home_scroll" id="gao_home_moments"></div>
+        <div class="gao_pc_grid4" id="gao_pc_recent"></div>
       </section>
 
-      <section class="gao_home_section">
-        <div class="gao_home_head">
-          <h2 class="gao_home_title">云村出品<i class="gao_home_chev" aria-hidden="true">›</i></h2>
-          <a class="gao_home_more" href="list.html">更多</a>
+      <!-- 6. 你的红心歌曲和相似推荐 -->
+      <section class="gao_pc_block" aria-label="你的红心歌曲和相似推荐">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">你的红心歌曲和相似推荐</h2>
+          <button class="gao_pc_playall" type="button" id="gao_pc_heart_play">
+            <i class="gao_iconfont gao_iconfont_play" aria-hidden="true"></i><span>播放</span>
+          </button>
         </div>
-        <div class="gao_home_scroll" id="gao_home_village"></div>
+        <div class="gao_pc_rows" id="gao_pc_heart"></div>
       </section>
 
-      <section class="gao_home_section">
-        <div class="gao_home_head">
-          <h2 class="gao_home_title">宝藏音乐人<i class="gao_home_chev" aria-hidden="true">›</i></h2>
-          <a class="gao_home_more" href="search.html">更多</a>
+      <!-- 7. 你的雷达歌单 -->
+      <section class="gao_pc_block" aria-label="你的雷达歌单">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">你的雷达歌单<i class="gao_pc_chev" aria-hidden="true">›</i></h2>
         </div>
-        <div class="gao_home_scroll" id="gao_home_artists"></div>
+        <div class="gao_pc_grid10" id="gao_pc_radar"></div>
       </section>
 
-      <section class="gao_home_section">
-        <div class="gao_home_head">
-          <h2 class="gao_home_title">探索更多</h2>
+      <!-- 8. 黑胶 VIP 专享 -->
+      <section class="gao_pc_block" aria-label="黑胶VIP专享">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">黑胶 VIP 专享，午后好歌陪你<i class="gao_pc_chev" aria-hidden="true">›</i></h2>
         </div>
-        <div class="gao_home_rows">
-          <a class="gao_home_row" href="list.html">按曲风浏览<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="search.html">按歌手浏览<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="list.html">音乐专区<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="list.html?playlist=1">歌单广场<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="ai-playlist.html">AI 场景歌单<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="player.html">全屏播放器<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="about.html">关于项目<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="database.html">数据库测试<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
-          <a class="gao_home_row" href="admin/admin-login.html">后台管理<i class="gao_iconfont gao_iconfont_arrow-right" aria-hidden="true"></i></a>
+        <div class="gao_pc_rows" id="gao_pc_vip"></div>
+      </section>
+
+      <!-- 9. 这些说唱好带感 -->
+      <section class="gao_pc_block" aria-label="这些说唱好带感">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">这些说唱好带感<i class="gao_pc_chev" aria-hidden="true">›</i></h2>
         </div>
+        <div class="gao_pc_rows" id="gao_pc_rap"></div>
+      </section>
+
+      <!-- 10. 每天听点儿好音乐 -->
+      <section class="gao_pc_block" aria-label="每天听点儿好音乐">
+        <div class="gao_pc_block_head">
+          <h2 class="gao_pc_block_title">每天听点儿好音乐</h2>
+        </div>
+        <div class="gao_pc_grid12" id="gao_pc_everyday"></div>
       </section>
     </main>
-
-    <nav class="gao_tabbar gao_home_tabbar" aria-label="底部导航">
-      <a class="gao_tab" data-gao-tab="index" href="index.html">
-        <i class="gao_iconfont gao_iconfont_home" aria-hidden="true"></i><span>首页</span>
-      </a>
-      <a class="gao_tab" data-gao-tab="search" href="search.html">
-        <i class="gao_iconfont gao_iconfont_search" aria-hidden="true"></i><span>搜索</span>
-      </a>
-      <a class="gao_tab gao_tab_avatar" data-gao-tab="profile" href="profile.html" data-gao-user-link>
-        <img class="gao_home_avatar" src="images/gao_avatar.webp" alt="我的头像">
-        <span>我的</span>
-      </a>
-      <a class="gao_tab" data-gao-tab="list" href="list.html">
-        <i class="gao_iconfont gao_iconfont_list" aria-hidden="true"></i><span>分类</span>
-      </a>
-    </nav>
   </div>
 
   <script src="js/gao_common.js"></script>

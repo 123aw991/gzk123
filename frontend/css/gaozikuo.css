@@ -3560,3 +3560,1271 @@ body[data-gao-player="on"] .gao_app {
   }
 }
 
+/* ========== 23. 首页 PC 版（网易云音乐风格） ==========
+ * 说明：根节点 .gao_pc_home，新类名统一 gao_pc_ 前缀。
+ *      移动端（<1000px）单列 / 横向滚动，宽屏（≥1000px）左侧 200px 固定侧边栏
+ *      + 64px 顶栏 + 底部 76px 播放条。
+ * 作者：高梓括 | 学号：24001011019 | 日期：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+ */
+
+/* ----- 23.1 外壳 ----- */
+.gao_pc_home {
+  position: relative;
+  min-height: 100vh;
+  padding-top: 64px;
+  background: var(--gao_white);
+  color: #2b2b2b;
+  overflow-x: clip;
+}
+
+.gao_pc_sidebar {
+  display: none;
+}
+
+/* ----- 23.2 顶部栏 ----- */
+.gao_pc_topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 14px;
+  background: var(--gao_white);
+  border-bottom: 1px solid #ececec;
+}
+
+.gao_pc_search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 320px;
+  height: 32px;
+  padding: 0 10px;
+  background: #f2f2f5;
+  border-radius: 16px;
+  transition: background 0.2s ease;
+}
+
+.gao_pc_search:focus-within {
+  background: #ececf1;
+}
+
+.gao_pc_search_icon {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+  color: #a6a6b0;
+}
+
+.gao_pc_search_input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  font-size: 13px;
+  color: #333;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gao_pc_search_input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.gao_pc_search_input::placeholder {
+  color: #a6a6b0;
+}
+
+.gao_pc_search_mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #8d8d99;
+  border-radius: 50%;
+}
+
+.gao_pc_search_mic:hover {
+  color: var(--gao_red);
+}
+
+.gao_pc_search_mic .gao_iconfont {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+}
+
+.gao_pc_topbar_right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.gao_pc_user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gao_pc_avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+
+.gao_pc_username {
+  max-width: 92px;
+  font-size: 13px;
+  color: #333;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_vip {
+  flex-shrink: 0;
+  padding: 0 5px;
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 15px;
+  color: #b8873f;
+  background: #fdf7ee;
+  border: 1px solid #e6cfae;
+  border-radius: 3px;
+}
+
+.gao_pc_iconbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: #9a9aa4;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.gao_pc_iconbtn:hover {
+  color: #2b2b2b;
+  background: #f4f4f7;
+}
+
+.gao_pc_iconbtn .gao_iconfont {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+/* ----- 23.3 主内容区 ----- */
+.gao_pc_main {
+  padding: 18px 14px 96px;
+}
+
+.gao_pc_block {
+  margin-bottom: 30px;
+}
+
+.gao_pc_block_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gao_pc_block_title {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #1f1f1f;
+}
+
+.gao_pc_chev {
+  font-style: normal;
+  font-size: 18px;
+  color: #b3b3bd;
+  transform: translateY(-1px);
+}
+
+.gao_pc_more {
+  font-size: 12.5px;
+  color: #8d8d99;
+}
+
+.gao_pc_more:hover {
+  color: var(--gao_red);
+}
+
+.gao_pc_refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: #8d8d99;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.gao_pc_refresh:hover {
+  color: var(--gao_red);
+  background: #f5f5f8;
+}
+
+.gao_pc_refresh .gao_iconfont {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+}
+
+.gao_pc_playall {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px 4px 9px;
+  font-size: 12.5px;
+  color: #3a3a3a;
+  border: 1px solid #e2e2e8;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.gao_pc_playall:hover {
+  border-color: #c9c9d2;
+  background: #fafafc;
+}
+
+.gao_pc_playall .gao_iconfont {
+  font-size: 11px;
+  width: 11px;
+  height: 11px;
+  color: var(--gao_red);
+}
+
+.gao_pc_tip {
+  padding: 8px 0;
+  font-size: 13px;
+  color: #a3a3ad;
+}
+
+/* ----- 23.4 每日推荐（7 张竖卡） ----- */
+.gao_pc_daily {
+  display: flex;
+  gap: 10px;
+  max-width: 900px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.gao_pc_daily::-webkit-scrollbar {
+  display: none;
+}
+
+.gao_pc_daily_card {
+  position: relative;
+  display: block;
+  flex: 0 0 104px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f2f2f5;
+}
+
+.gao_pc_daily_cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.gao_pc_daily_shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.66) 100%);
+  pointer-events: none;
+}
+
+.gao_pc_daily_text {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 7px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  pointer-events: none;
+}
+
+.gao_pc_daily_name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_daily_desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ----- 23.5 歌单竖卡（推荐歌单 / 雷达歌单） ----- */
+.gao_pc_grid10 {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.gao_pc_grid10::-webkit-scrollbar {
+  display: none;
+}
+
+.gao_pc_pcard {
+  flex: 0 0 104px;
+  min-width: 0;
+}
+
+.gao_pc_pcover {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f2f2f5;
+}
+
+.gao_pc_pcover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gao_pc_pcover:hover img {
+  transform: scale(1.05);
+}
+
+.gao_pc_plays {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.gao_pc_plays .gao_iconfont {
+  font-size: 10px;
+  width: 10px;
+  height: 10px;
+}
+
+.gao_pc_pname {
+  display: -webkit-box;
+  height: 38px;
+  margin-top: 7px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #2b2b2b;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ----- 23.6 精选活动（4 张宽卡） ----- */
+.gao_pc_activities {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.gao_pc_activities::-webkit-scrollbar {
+  display: none;
+}
+
+.gao_pc_activity {
+  position: relative;
+  display: block;
+  flex: 0 0 240px;
+  height: 120px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f2f2f5;
+}
+
+.gao_pc_activity img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gao_pc_activity:hover img {
+  transform: scale(1.04);
+}
+
+.gao_pc_activity_tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.42);
+  border-radius: 10px;
+}
+
+/* ----- 23.7 榜单精选（2 行 × 3 列） ----- */
+.gao_pc_ranks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.gao_pc_rank {
+  position: relative;
+  height: 150px;
+  padding: 14px 16px;
+  background: var(--gao_white);
+  border: 1px solid #f0f0f3;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.gao_pc_rank:hover {
+  border-color: #e6e6ec;
+  box-shadow: 0 6px 18px rgba(20, 20, 30, 0.07);
+}
+
+.gao_pc_rank_head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gao_pc_rank_title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.gao_pc_rank_title:hover {
+  color: var(--gao_red);
+}
+
+.gao_pc_rank_update {
+  font-size: 11px;
+  color: #b3b3bd;
+}
+
+.gao_pc_rank_rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.gao_pc_rank_row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: #4a4a52;
+}
+
+.gao_pc_rank_row:hover .gao_pc_rank_name {
+  color: var(--gao_red);
+}
+
+.gao_pc_rank_no {
+  width: 12px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #b8b8c2;
+}
+
+.gao_pc_rank_name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_rank_badge {
+  flex-shrink: 0;
+  padding: 0 3px;
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--gao_red);
+  border: 1px solid rgba(194, 12, 12, 0.4);
+  border-radius: 2px;
+}
+
+.gao_pc_rank_arrow {
+  font-size: 10px;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  color: #cfcfd8;
+}
+
+.gao_pc_rank_index {
+  position: absolute;
+  right: 12px;
+  bottom: -8px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: #f6f6f9;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.gao_pc_rank_empty {
+  font-size: 12.5px;
+  color: #b3b3bd;
+}
+
+/* ----- 23.8 最近常听（4 张卡） ----- */
+.gao_pc_grid4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.gao_pc_rcard {
+  display: block;
+  min-width: 0;
+}
+
+.gao_pc_rcover {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f2f2f5;
+}
+
+.gao_pc_rcover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.gao_pc_rname {
+  display: block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #2b2b2b;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ----- 23.9 紧凑歌曲行（3 列 × 3 行） ----- */
+.gao_pc_rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.gao_pc_row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.gao_pc_row:hover {
+  background: #f6f6f9;
+}
+
+.gao_pc_row_link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.gao_pc_row_cover {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #f2f2f5;
+}
+
+.gao_pc_row_name {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  color: #2b2b2b;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_row_artist {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  color: #a3a3ad;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_row_tag {
+  flex-shrink: 0;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 14px;
+  color: #9a9aa4;
+  border: 1px solid #e8e8ee;
+  border-radius: 3px;
+}
+
+.gao_pc_row_play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: var(--gao_red);
+  border: 1px solid rgba(194, 12, 12, 0.45);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.gao_pc_row_play .gao_iconfont {
+  font-size: 9px;
+  width: 9px;
+  height: 9px;
+}
+
+.gao_pc_row:hover .gao_pc_row_play {
+  opacity: 1;
+}
+
+.gao_pc_row_cover_ghost {
+  display: block;
+  background: #f0f0f4;
+}
+
+.gao_pc_row_ghost_text {
+  color: #b8b8c2;
+}
+
+/* ----- 23.10 每天听点儿好音乐（3 列 × 4 行） ----- */
+.gao_pc_grid12 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.gao_pc_dcard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.gao_pc_dcard:hover {
+  background: #f6f6f9;
+}
+
+.gao_pc_dcard_cover {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f2f2f5;
+}
+
+.gao_pc_dcard_text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gao_pc_dcard_title {
+  font-size: 13.5px;
+  color: #2b2b2b;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_dcard_desc {
+  font-size: 12px;
+  color: #a3a3ad;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ----- 23.11 底部播放条（首页专用，播放逻辑复用 gao_common） ----- */
+body[data-gao-page="index"] .gao_player,
+body[data-gao-page="index"] .gao_player.gao_player_floating {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  padding: 0 12px;
+  background: var(--gao_white);
+  border-radius: 0;
+  border-top: 1px solid #ececec;
+  box-shadow: 0 -4px 16px rgba(10, 10, 20, 0.06);
+  transform: none;
+  overflow: visible;
+}
+
+.gao_pc_pl_left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gao_pc_pl_cover_link {
+  display: block;
+  flex-shrink: 0;
+}
+
+.gao_pc_pl_cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.gao_pc_pl_text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gao_pc_pl_title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1f1f1f;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_pl_artist {
+  font-size: 12px;
+  color: #a3a3ad;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_pc_pl_like {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: #9a9aa4;
+}
+
+.gao_pc_pl_like_on {
+  color: var(--gao_red);
+}
+
+.gao_pc_pl_like .gao_iconfont {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+}
+
+.gao_pc_pl_center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.gao_pc_pl_step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #4a4a52;
+}
+
+.gao_pc_pl_step:hover {
+  color: #1f1f1f;
+}
+
+.gao_pc_pl_step .gao_iconfont {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.gao_pc_pl_play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: var(--gao_red);
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.gao_pc_pl_play:hover {
+  background: #a80a0a;
+}
+
+.gao_pc_pl_play .gao_iconfont {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.gao_pc_pl_right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.gao_pc_pl_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: #8d8d99;
+}
+
+.gao_pc_pl_icon:hover {
+  color: #2b2b2b;
+}
+
+.gao_pc_pl_icon .gao_iconfont {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.gao_pc_pl_volume {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 76px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gao_red) 0%, var(--gao_red) var(--gao_pc_vol, 60%), #e6e6ec var(--gao_pc_vol, 60%), #e6e6ec 100%);
+  cursor: pointer;
+}
+
+.gao_pc_pl_volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--gao_red);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.gao_pc_pl_split {
+  width: 1px;
+  height: 18px;
+  background: #ececec;
+}
+
+/* 移动端：隐藏音量条与部分图标，保证 390px 下不挤 */
+@media (max-width: 999px) {
+  .gao_pc_vip,
+  .gao_pc_iconbtn,
+  .gao_pc_pl_volume,
+  .gao_pc_pl_split,
+  .gao_pc_pl_right .gao_pc_pl_icon:last-child {
+    display: none;
+  }
+
+  .gao_pc_pl_like {
+    display: none;
+  }
+
+  body[data-gao-page="index"] .gao_player,
+  body[data-gao-page="index"] .gao_player.gao_player_floating {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .gao_pc_pl_center {
+    gap: 8px;
+  }
+
+  .gao_pc_username {
+    max-width: 64px;
+  }
+}
+
+/* ----- 23.12 宽屏（≥1000px）：左侧 200px 侧边栏 + 主区铺满 ----- */
+@media (min-width: 1000px) {
+  body[data-gao-page="index"] {
+    background: var(--gao_white);
+  }
+
+  .gao_pc_sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 41;
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    height: calc(100vh - 76px);
+    padding-bottom: 18px;
+    background: linear-gradient(180deg, #1f1f28 0%, #191920 100%);
+    color: #c9c9d4;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+
+  .gao_pc_sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gao_pc_logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 64px;
+    padding: 0 18px;
+    flex-shrink: 0;
+  }
+
+  .gao_pc_logo_img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+
+  .gao_pc_logo_text {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .gao_pc_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 8px 10px;
+  }
+
+  .gao_pc_nav_item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #c9c9d4;
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .gao_pc_nav_item .gao_iconfont {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #8f8fa0;
+  }
+
+  .gao_pc_nav_item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .gao_pc_nav_active,
+  .gao_pc_nav_active:hover {
+    font-weight: 600;
+    color: #fff;
+    background: var(--gao_red);
+  }
+
+  .gao_pc_nav_active .gao_iconfont {
+    color: #fff;
+  }
+
+  .gao_pc_group {
+    padding: 4px 8px 0;
+  }
+
+  .gao_pc_group_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 10px 6px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: #77778a;
+  }
+
+  .gao_pc_plus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: #9c9cae;
+    border-radius: 4px;
+  }
+
+  .gao_pc_plus:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .gao_pc_plus .gao_iconfont {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .gao_pc_group_list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .gao_pc_sub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    color: #a9a9b8;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .gao_pc_sub:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .gao_pc_sub .gao_iconfont {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #8f8fa0;
+  }
+
+  .gao_pc_sub_cover {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    object-fit: cover;
+    background: #2b2b36;
+  }
+
+  .gao_pc_sub_name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .gao_pc_group_tip {
+    padding: 2px 10px;
+    font-size: 12px;
+    color: #6e6e80;
+  }
+
+  .gao_pc_topbar {
+    left: 200px;
+    gap: 18px;
+    padding: 0 32px;
+  }
+
+  .gao_pc_search {
+    flex: 0 1 320px;
+    width: 320px;
+  }
+
+  .gao_pc_main {
+    margin-left: 200px;
+    padding: 24px 32px 96px;
+  }
+
+  .gao_pc_block {
+    margin-bottom: 36px;
+  }
+
+  .gao_pc_block_title {
+    font-size: 20px;
+  }
+
+  .gao_pc_daily {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 16px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .gao_pc_daily_card {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .gao_pc_grid10 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 14px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .gao_pc_pcard {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .gao_pc_activities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .gao_pc_activity {
+    flex: 0 1 auto;
+    width: 100%;
+    height: 150px;
+  }
+
+  .gao_pc_ranks {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .gao_pc_grid4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .gao_pc_rows {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px 26px;
+  }
+
+  .gao_pc_grid12 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 22px;
+  }
+
+  body[data-gao-page="index"] .gao_player,
+  body[data-gao-page="index"] .gao_player.gao_player_floating {
+    left: 200px;
+    right: 0;
+    width: auto;
+    height: 76px;
+    padding: 0 26px;
+    gap: 16px;
+  }
+
+  .gao_pc_pl_left {
+    flex: 0 1 26%;
+  }
+
+  .gao_pc_pl_cover {
+    width: 48px;
+    height: 48px;
+  }
+
+  .gao_pc_pl_center {
+    flex: 1 1 auto;
+    gap: 18px;
+  }
+
+  .gao_pc_pl_right {
+    flex: 0 1 26%;
+    gap: 8px;
+  }
+
+  .gao_pc_pl_volume {
+    width: 110px;
+  }
+}
+
