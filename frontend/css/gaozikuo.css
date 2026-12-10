@@ -1744,6 +1744,7 @@ body[data-gao-player="on"] .gao_app {
 
 .gao_home_banner_track {
   display: flex;
+  height: 100%;
   transition: transform 0.5s cubic-bezier(0.32, 0.72, 0.28, 1);
   touch-action: pan-y;
 }
@@ -2692,5 +2693,862 @@ body[data-gao-player="on"] .gao_app {
   margin-top: 8px;
   font-size: 12.5px;
   color: var(--gao_red);
+}
+
+/* ========== 22. PC 桌面端（≥1000px） ==========
+ * 说明：本节点仅在宽屏（≥1000px）生效，通过媒体查询覆盖上面的移动端规则，
+ *      移动端（设计基准 390px）样式完全保持原状。
+ * 作者：高梓括 | 学号：24001011019 | 日期：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+ */
+
+/* 桌面端专属元素（首页 logo）默认隐藏，仅在媒体查询内显示 */
+.gao_pc_logo {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  /* ----- 22.1 全局外壳：1180px 白底主容器 ----- */
+  body {
+    background: #f2f3f5;
+  }
+
+  .gao_app {
+    width: 1180px;
+    max-width: 100%;
+    min-height: 100vh;
+    padding-bottom: 100px;
+    background: var(--gao_white);
+    box-shadow: 0 0 24px rgba(20, 20, 30, 0.06);
+    /* clip 不产生滚动容器，可保证内部 sticky 头栏继续生效 */
+    overflow-x: clip;
+  }
+
+  body[data-gao-page="index"] .gao_app,
+  body[data-gao-player="on"] .gao_app {
+    padding-bottom: 100px;
+  }
+
+  .gao_main {
+    padding: 20px 24px 28px;
+  }
+
+  .gao_footer {
+    padding: 22px 24px 26px;
+    border-top: 1px solid #f4f4f7;
+  }
+
+  .gao_section_title {
+    padding-left: 12px;
+    font-size: 18px;
+  }
+
+  .gao_section_title::before {
+    width: 4px;
+    height: 18px;
+  }
+
+  /* 空状态 / 加载态在栅格中占满整行 */
+  .gao_empty,
+  .gao_loading {
+    grid-column: 1 / -1;
+  }
+
+  /* 移动端底部 Tab 在桌面端隐藏 */
+  .gao_tabbar {
+    display: none;
+  }
+
+  /* ----- 22.2 次级页面顶部头栏（列表/详情/搜索/关于等） ----- */
+  .gao_header {
+    height: 64px;
+    padding: 0 24px;
+    gap: 16px;
+    border-bottom: 1px solid #ececec;
+  }
+
+  .gao_header_float {
+    box-shadow: 0 4px 14px rgba(20, 20, 30, 0.06);
+  }
+
+  .gao_brand {
+    font-size: 18px;
+  }
+
+  .gao_brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .gao_header_action {
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.25s ease;
+  }
+
+  .gao_header_action:hover {
+    background: #f4f4f7;
+  }
+
+  .gao_search_entry {
+    flex: 0 1 320px;
+    max-width: 320px;
+    height: 36px;
+    margin-left: auto;
+  }
+
+  /* ----- 22.3 悬浮播放条：底部居中 1180px ----- */
+  .gao_player,
+  .gao_player.gao_player_floating {
+    width: 1180px;
+    max-width: calc(100vw - 24px);
+    height: 64px;
+    bottom: 12px;
+    padding: 0 18px 0 10px;
+    gap: 12px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(10, 10, 20, 0.16);
+  }
+
+  .gao_player_wave {
+    height: 64px;
+  }
+
+  .gao_player_cover {
+    width: 46px;
+    height: 46px;
+  }
+
+  .gao_player_title {
+    font-size: 14px;
+  }
+
+  .gao_player_btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .gao_player_list {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gao_back_top {
+    right: max(16px, calc(50% - 578px));
+    bottom: 96px;
+  }
+
+  /* ----- 22.4 首页顶部横向导航条 ----- */
+  .gao_home_header {
+    height: 64px;
+    padding: 0 24px;
+    gap: 0;
+    background: var(--gao_white);
+    border-bottom: 1px solid #ececec;
+  }
+
+  .gao_home_header_float {
+    box-shadow: 0 4px 14px rgba(20, 20, 30, 0.06);
+  }
+
+  .gao_pc_logo {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    margin-right: 36px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--gao_red);
+    flex-shrink: 0;
+  }
+
+  .gao_home_channels {
+    flex: 1;
+    gap: 30px;
+    overflow: visible;
+  }
+
+  .gao_home_channel {
+    padding: 20px 0;
+    font-size: 15px;
+    color: var(--gao_text_sub);
+  }
+
+  .gao_home_channel_active {
+    color: var(--gao_red);
+    font-weight: 700;
+  }
+
+  .gao_home_channel_active::after {
+    left: 0;
+    bottom: 16px;
+    width: 100%;
+    height: 2px;
+    transform: none;
+  }
+
+  .gao_home_search {
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+  }
+
+  .gao_home_main {
+    padding-bottom: 20px;
+  }
+
+  /* ----- 22.5 首页大轮播 ----- */
+  .gao_home_banner {
+    height: 320px;
+    margin: 20px 24px 0;
+    border-radius: 14px;
+  }
+
+  .gao_home_banner_track {
+    height: 100%;
+  }
+
+  .gao_home_banner_slide {
+    height: 100%;
+    padding: 32px 36px 46px;
+  }
+
+  .gao_home_banner_tag {
+    font-size: 13px;
+  }
+
+  .gao_home_banner_title {
+    margin: 8px 0 12px;
+    font-size: 40px;
+    letter-spacing: 3px;
+  }
+
+  .gao_home_banner_desc {
+    font-size: 15px;
+  }
+
+  .gao_home_dots {
+    left: 36px;
+    bottom: 20px;
+    gap: 6px;
+  }
+
+  .gao_home_dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .gao_home_dot_active {
+    width: 20px;
+  }
+
+  .gao_home_banner_chip {
+    right: 20px;
+    bottom: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  /* ----- 22.6 首页快捷宫格（8 列） ----- */
+  .gao_home_grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    padding: 24px 24px 6px;
+  }
+
+  .gao_home_grid_item {
+    height: 56px;
+    gap: 6px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  .gao_home_grid_item .gao_iconfont {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+  }
+
+  /* ----- 22.7 首页各内容区块 ----- */
+  .gao_home_section {
+    padding-top: 34px;
+  }
+
+  .gao_home_head {
+    padding: 0 24px 14px;
+  }
+
+  .gao_home_title {
+    font-size: 22px;
+  }
+
+  .gao_home_chev {
+    font-size: 20px;
+  }
+
+  .gao_home_more {
+    font-size: 13px;
+  }
+
+  /* 桌面端取消横向滚动，改为栅格 */
+  .gao_home_scroll {
+    display: grid;
+    gap: 16px;
+    padding: 0 24px 4px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .gao_home_pcard,
+  .gao_home_mcard,
+  .gao_home_rankcard,
+  .gao_home_acard,
+  .gao_home_vcard {
+    width: auto;
+    flex: 0 1 auto;
+    scroll-snap-align: none;
+  }
+
+  /* 甄选歌单：5 列，封面等比 1:1 */
+  #gao_home_playlists {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .gao_home_pcover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+  }
+
+  .gao_home_pname {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .gao_home_plays {
+    top: 10px;
+    left: 10px;
+    font-size: 11px;
+  }
+
+  .gao_home_playbtn {
+    right: 10px;
+    bottom: 10px;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* 时刻有音乐：5 列 */
+  #gao_home_moments {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .gao_home_mcover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+  }
+
+  .gao_home_mname {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  /* 新歌新碟：2 列 */
+  #gao_home_new {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 40px;
+    padding: 0 24px;
+  }
+
+  .gao_home_newrow {
+    padding: 10px 0;
+  }
+
+  .gao_home_newcover {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+  }
+
+  .gao_home_newtitle {
+    font-size: 15px;
+  }
+
+  /* 排行榜：3 列，卡片高 150px */
+  #gao_home_rank {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .gao_home_rankbox {
+    height: 150px;
+    border-radius: 12px;
+  }
+
+  .gao_home_ranktitle {
+    font-size: 20px;
+  }
+
+  .gao_home_ranksongs {
+    height: auto;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+
+  /* 云村出品：2 列，卡片高 200px */
+  #gao_home_village {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .gao_home_vcard {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+  }
+
+  .gao_home_vtext {
+    bottom: 38px;
+    font-size: 18px;
+  }
+
+  .gao_home_vdesc {
+    font-size: 12px;
+  }
+
+  /* 宝藏音乐人：6 列，头像区高 180px */
+  #gao_home_artists {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .gao_home_acover {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+  }
+
+  .gao_home_aname {
+    font-size: 14px;
+  }
+
+  /* 探索更多：3 列 */
+  .gao_home_rows {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 36px;
+    margin: 0 24px;
+    padding: 8px 20px;
+  }
+
+  .gao_home_row {
+    padding: 14px 0;
+    font-size: 14px;
+  }
+
+  /* ----- 22.8 通用歌曲卡片栅格 ----- */
+  .gao_song_list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .gao_song_item {
+    padding: 12px;
+    border: 1px solid #f2f2f5;
+    box-shadow: none;
+  }
+
+  .gao_song_item:hover {
+    border-color: #ececec;
+    box-shadow: var(--gao_shadow);
+  }
+
+  .gao_playlist_head {
+    gap: 18px;
+    padding: 18px;
+    align-items: center;
+  }
+
+  .gao_playlist_head_cover {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+  }
+
+  .gao_playlist_head_name {
+    font-size: 20px;
+  }
+
+  .gao_pagination {
+    margin: 22px 0 4px;
+  }
+
+  /* ----- 22.9 列表页 ----- */
+  body[data-gao-page="list"] .gao_tabs {
+    position: static;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border-bottom: none;
+  }
+
+  body[data-gao-page="list"] .gao_tab_item {
+    padding: 6px 18px;
+    font-size: 13px;
+    border-radius: 16px;
+    border: 1px solid #ececec;
+  }
+
+  body[data-gao-page="list"] .gao_tab_item_active {
+    border-color: var(--gao_red);
+  }
+
+  #gao_list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* ----- 22.10 歌曲详情页：上通栏信息 + 下两栏歌词/推荐 ----- */
+  #gao_detail_main {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    column-gap: 40px;
+    align-items: start;
+    padding: 24px 24px 32px;
+  }
+
+  .gao_detail_hero {
+    grid-column: 1 / -1;
+    display: block;
+    margin: 0 0 28px;
+    padding: 36px;
+    border-radius: 16px;
+    background: linear-gradient(118deg, #2b2333 0%, #3a2b3c 48%, #221d28 100%) !important;
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .gao_detail_hero_bg {
+    display: none !important;
+  }
+
+  .gao_detail_hero_inner {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .gao_detail_cover {
+    width: 240px;
+    height: 240px;
+    flex-shrink: 0;
+    border-radius: 16px;
+  }
+
+  .gao_detail_title {
+    font-size: 32px;
+  }
+
+  .gao_detail_artist {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .gao_detail_tags {
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .gao_detail_tag {
+    padding: 3px 10px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .gao_detail_bar {
+    margin-top: 26px;
+    font-size: 13px;
+  }
+
+  .gao_detail_play {
+    height: 40px;
+    padding: 0 22px;
+    font-size: 14px;
+    border-radius: 20px;
+  }
+
+  /* 歌词占左侧主栏，相关推荐固定右侧 340px */
+  #gao_detail_main > .gao_section:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0 !important;
+  }
+
+  #gao_detail_main > .gao_section:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0 !important;
+  }
+
+  #gao_detail_main > .gao_section:nth-of-type(2) .gao_lyric {
+    padding: 22px 28px;
+  }
+
+  .gao_lyric_line {
+    padding: 9px 0;
+    font-size: 14px;
+  }
+
+  #gao_detail_main > .gao_section:nth-of-type(3) .gao_song_list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* ----- 22.11 搜索页 ----- */
+  body[data-gao-page="search"] .gao_search_top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    justify-content: center;
+    gap: 12px;
+    height: 64px;
+    margin: 0;
+    padding: 12px 24px;
+    border-bottom: 1px solid #ececec;
+  }
+
+  .gao_search_box {
+    flex: 1;
+    max-width: 560px;
+    height: 40px;
+    border-radius: 20px;
+  }
+
+  #gao_search_result {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+
+  /* ----- 22.12 AI 歌单页：左表单 380px + 右结果 ----- */
+  body[data-gao-page="ai"] .gao_main {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .gao_ai_card {
+    position: sticky;
+    top: 88px;
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+
+  .gao_ai_title {
+    font-size: 20px;
+  }
+
+  .gao_ai_input {
+    min-height: 120px;
+    font-size: 14px;
+  }
+
+  #gao_ai_list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  /* ----- 22.13 个人中心：左信息栏 320px + 右内容 ----- */
+  body[data-gao-page="profile"] .gao_main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    column-gap: 32px;
+    row-gap: 16px;
+    align-items: start;
+    padding-top: 24px;
+  }
+
+  .gao_profile_side {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .gao_profile_flow {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  body[data-gao-page="profile"] .gao_main > .gao_cell_list {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .gao_profile_head {
+    padding: 24px 20px;
+  }
+
+  .gao_avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .gao_profile_name {
+    font-size: 20px;
+  }
+
+  .gao_profile_flow .gao_section:first-child {
+    margin-top: 0 !important;
+  }
+
+  #gao_my_likes,
+  #gao_recommend_list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* ----- 22.14 全屏播放页 ----- */
+  body[data-gao-page="player"] .gao_app {
+    width: 900px;
+    max-width: 900px;
+  }
+
+  .gao_p_main {
+    padding: 16px 56px 40px;
+  }
+
+  .gao_p_disc {
+    width: 320px;
+    height: 320px;
+    margin: 26px auto 34px;
+    padding: 20px;
+  }
+
+  .gao_p_title {
+    font-size: 26px;
+  }
+
+  .gao_p_progress {
+    margin: 32px 0 6px;
+    gap: 12px;
+  }
+
+  .gao_p_bar {
+    height: 4px;
+  }
+
+  .gao_p_time {
+    width: 46px;
+    font-size: 12px;
+  }
+
+  .gao_p_ctrl {
+    max-width: 560px;
+    margin: 22px auto 4px;
+  }
+
+  .gao_p_ctrl_main {
+    width: 68px;
+    height: 68px;
+  }
+
+  .gao_p_note {
+    margin-top: 32px;
+  }
+
+  /* ----- 22.15 关于页 / 数据库页：内容限宽 900px ----- */
+  body[data-gao-page="about"] .gao_main,
+  body[data-gao-page="database"] .gao_main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+  }
+
+  body[data-gao-page="about"] .gao_about_card,
+  body[data-gao-page="database"] .gao_about_card {
+    margin-bottom: 16px;
+    padding: 22px 24px;
+  }
+
+  body[data-gao-page="about"] .gao_about_text,
+  body[data-gao-page="database"] .gao_about_text {
+    font-size: 13px;
+  }
+
+  body[data-gao-page="about"] .gao_icon_grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  body[data-gao-page="database"] #gao_db_form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  body[data-gao-page="database"] #gao_db_form .gao_field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* ----- 22.16 登录 / 注册 / 后台登录：420px 表单卡片居中 ----- */
+  .gao_app.gao_auth_page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    padding: 60px 24px;
+    box-shadow: none;
+  }
+
+  .gao_auth_brand,
+  .gao_auth_card,
+  .gao_auth_footer {
+    width: 420px;
+    max-width: 100%;
+  }
+
+  .gao_auth_brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .gao_auth_brand_title {
+    font-size: 24px;
+  }
+
+  .gao_auth_card {
+    margin-top: 32px;
+    padding: 28px 26px;
+    border-radius: 20px;
+  }
+
+  .gao_auth_title {
+    font-size: 21px;
+  }
+
+  .gao_auth_footer {
+    margin-top: 32px;
+  }
+
+  /* ----- 22.17 后台管理（1440px 下侧边栏 + 内容） ----- */
+  .gao_admin_sidebar {
+    width: 220px;
+  }
+
+  .gao_admin_main {
+    margin-left: 220px;
+    padding: 24px 32px 40px;
+  }
+
+  .gao_chart {
+    height: 320px;
+  }
 }
 

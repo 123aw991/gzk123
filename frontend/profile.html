@@ -24,31 +24,37 @@
     </header>
 
     <main class="gao_main">
-      <section id="gao_profile_head">
-        <div class="gao_loading"><span class="gao_spinner"></span>正在读取个人信息…</div>
-      </section>
+      <!-- 桌面端左栏：用户信息卡 + 数据统计（移动端为普通块级容器，不影响原顺序） -->
+      <div class="gao_profile_side">
+        <section id="gao_profile_head">
+          <div class="gao_loading"><span class="gao_spinner"></span>正在读取个人信息…</div>
+        </section>
 
-      <div class="gao_stat_row" id="gao_profile_stats"></div>
+        <div class="gao_stat_row" id="gao_profile_stats"></div>
+      </div>
 
-      <section class="gao_section" style="margin-top:16px;">
-        <div class="gao_section_head">
-          <h2 class="gao_section_title">我的收藏</h2>
-          <span class="gao_section_more" id="gao_like_count">0 首</span>
-        </div>
-        <div class="gao_song_list" id="gao_my_likes">
-          <div class="gao_loading"><span class="gao_spinner"></span>收藏加载中…</div>
-        </div>
-      </section>
+      <!-- 桌面端右栏：收藏列表 + 相似品味推荐 -->
+      <div class="gao_profile_flow">
+        <section class="gao_section" style="margin-top:16px;">
+          <div class="gao_section_head">
+            <h2 class="gao_section_title">我的收藏</h2>
+            <span class="gao_section_more" id="gao_like_count">0 首</span>
+          </div>
+          <div class="gao_song_list" id="gao_my_likes">
+            <div class="gao_loading"><span class="gao_spinner"></span>收藏加载中…</div>
+          </div>
+        </section>
 
-      <section class="gao_section">
-        <div class="gao_section_head">
-          <h2 class="gao_section_title">相似品味推荐</h2>
-          <span class="gao_section_more">Jaccard 协同过滤</span>
-        </div>
-        <p class="gao_hint" id="gao_recommend_tip" style="margin-bottom:10px;">正在计算和你收藏重合度最高的听众…</p>
-        <div class="gao_chip_wrap" id="gao_similar_users" style="margin-bottom:10px;"></div>
-        <div class="gao_song_list" id="gao_recommend_list"></div>
-      </section>
+        <section class="gao_section">
+          <div class="gao_section_head">
+            <h2 class="gao_section_title">相似品味推荐</h2>
+            <span class="gao_section_more">Jaccard 协同过滤</span>
+          </div>
+          <p class="gao_hint" id="gao_recommend_tip" style="margin-bottom:10px;">正在计算和你收藏重合度最高的听众…</p>
+          <div class="gao_chip_wrap" id="gao_similar_users" style="margin-bottom:10px;"></div>
+          <div class="gao_song_list" id="gao_recommend_list"></div>
+        </section>
+      </div>
 
       <div class="gao_cell_list">
         <a class="gao_cell" href="ai-playlist.html">
