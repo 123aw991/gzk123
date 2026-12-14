@@ -646,3 +646,73 @@
 ```
 - 未登录或非管理员：`{"code": 401, "msg": "未登录或登录已过期", "data": null}` / `{"code": 403, "msg": "无管理员权限", "data": null}`
 - 修改时间：2026-12-03
+
+## 2026-12-14（扩展功能：歌曲评论 / 播放历史）
+
+### 19. 歌曲评论
+- 接口路径与方法：
+  - `GET /api/comment/list?songId=1&page=1&size=10`（无需登录）
+  - `POST /api/comment`（需登录）
+  - `DELETE /api/comment/:id`（需登录）
+- 请求参数（GET，示例）：query `songId=1&page=1&size=5`；`page` 从 1 开始，`size` 默认 10、上限 50
+- 请求参数（POST，JSON 示例，content 会去掉首尾空格，长度 1~300）：
+```json
+{ "songId": 1, "content": "副歌一响，整条通勤路都变成了电影里的长镜头。" }
+```
+- 请求参数（DELETE，示例）：路径参数 `id=16`，请求头 `Authorization: Bearer <token>`
+- 响应格式（GET 列表示例，按 created_at 倒序）：
+```json
+{
+  "code": 0,
+  "msg": "评论列表获取成功",
+  "data": {
+    "total": 7,
+    "page": 1,
+    "size": 5,
+    "hasMore": true,
+    "list": [
+      { "id": 1, "songId": 1, "userId": 3, "content": "副歌一响，整条通勤路都变成了电影里的长镜头。", "createdAt": "2026-12-14 15:22:28", "nickname": "听歌的01", "avatar": "images/gao_avatar.svg" }
+    ]
+  }
+}
+```
+- 响应格式（POST 成功示例，返回新评论）：
+```json
+{ "code": 0, "msg": "评论发表成功", "data": { "id": 16, "songId": 1, "userId": 2, "content": "前端联调测试：这条评论来自 POST /api/comment", "createdAt": "2026-12-14 15:32:25", "nickname": "高梓括", "avatar": "images/gao_avatar.svg" } }
+```
+- 响应格式（DELETE 成功示例）：`{"code": 0, "msg": "评论已删除", "data": {"id": 16}}`
+- 失败分支（均为 HTTP 200 + 业务 code）：
+  - 未登录：`{"code": 401, "msg": "未登录或登录已过期", "data": null}`
+  - 内容为空 / 超过 300 字 / 缺少 songId：`{"code": 400, "msg": "评论内容不能为空", "data": null}`
+  - 歌曲不存在：`{"code": 404, "msg": "歌曲不存在", "data": null}`
+  - 删除他人评论（非管理员）：`{"code": 403, "msg": "只能删除自己的评论", "data": null}`
+  - 评论不存在：`{"code": 404, "msg": "评论不存在", "data": null}`
+- 实测结果（用户 2 令牌）：列表 total=7 正常；发表返回 id=16；未登录 401；空内容 400；songId=999 返回 404；用户 2 删 id=1（作者 3）返回 403；管理员令牌可删他人评论；删除不存在 id 返回 404。
+- 修改时间：2026-12-14
+
+### 20. 播放历史
+- 接口路径与方法：
+  - `POST /api/history`（需登录）
+  - `GET /api/history/mine`（需登录）
+- 请求参数（POST，JSON 示例）：`{ "songId": 7 }`；写入用 `INSERT ... ON DUPLICATE KEY UPDATE played_at = NOW()`，同一用户同一首歌只保留一行
+- 响应格式（POST 成功示例）：`{"code": 0, "msg": "播放记录已保存", "data": {"songId": 7}}`
+- 响应格式（GET 示例，最近 20 条，按 played_at 倒序）：
+```json
+{
+  "code": 0,
+  "msg": "最近播放获取成功",
+  "data": {
+    "total": 9,
+    "list": [
+      { "songId": 7, "title": "夜色温柔", "artist": "苏见月", "cover": "images/gao_cover_pop.webp", "genre": "流行", "playedAt": "2026-12-14 15:32:26" }
+    ]
+  }
+}
+```
+- 失败分支：未登录 401；缺少 songId 400；歌曲不存在 404
+- 实测结果（用户 2 令牌）：POST songId=7 返回 code=0 且该歌被顶到列表首位（total 由 8 变 9）；未登录 POST/GET 均返回 401。
+- 修改时间：2026-12-14
+
+### 21. 路由修正（影响面说明）
+`backend/routes/gao_admin.route.js` 的管理员校验由 `gaoRouter.use(gaoAdminAuth)` 改为 `gaoRouter.use('/admin', gaoAdminAuth)`。原写法在挂载到 `/api` 后会拦截所有未被前面路由匹配的 `/api/*` 请求，导致新增的 `/api/comment/list`、`/api/history/mine` 等被误判为 401；修正后 `/api/admin/*` 的鉴权行为保持不变，其余接口按自身中间件鉴权。
+- 修改时间：2026-12-14

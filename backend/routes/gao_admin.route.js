@@ -1,6 +1,6 @@
 /**
- * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 后台管理路由：统一需要管理员 token
+ * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+ * 后台管理路由：统一需要管理员 token（仅对 /admin 前缀生效，避免拦截其他 /api 接口）
  */
 const express = require('express');
 const gaoAdminController = require('../controllers/gao_admin.controller');
@@ -8,7 +8,7 @@ const { gaoAdminAuth } = require('../middleware/gao_auth');
 
 const gaoRouter = express.Router();
 
-gaoRouter.use(gaoAdminAuth);
+gaoRouter.use('/admin', gaoAdminAuth);
 
 gaoRouter.get('/admin/stat/overview', gaoAdminController.gaoOverview);
 

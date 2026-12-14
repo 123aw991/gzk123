@@ -1,5 +1,5 @@
 /**
- * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
  * 后端入口：Express 服务，托管 frontend/，接口统一以 /api/ 为前缀
  */
 require('dotenv').config();
@@ -15,6 +15,8 @@ const gaoLikeRoute = require('./routes/gao_like.route');
 const gaoLlmRoute = require('./routes/gao_llm.route');
 const gaoAdminRoute = require('./routes/gao_admin.route');
 const gaoDatabaseRoute = require('./routes/gao_database.route');
+const gaoCommentRoute = require('./routes/gao_comment.route');
+const gaoHistoryRoute = require('./routes/gao_history.route');
 
 const gaoApp = express();
 // AGENTS.md 规定端口为 019；浏览器禁止访问 1024 以下端口，故实际监听 8019
@@ -45,6 +47,8 @@ gaoApp.use('/api', gaoLikeRoute);
 gaoApp.use('/api', gaoLlmRoute);
 gaoApp.use('/api', gaoAdminRoute);
 gaoApp.use('/api', gaoDatabaseRoute);
+gaoApp.use('/api', gaoCommentRoute);
+gaoApp.use('/api', gaoHistoryRoute);
 
 // 未匹配的接口统一返回 404
 gaoApp.use('/api', (gaoReq, gaoRes) => {

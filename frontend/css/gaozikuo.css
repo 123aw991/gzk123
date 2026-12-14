@@ -4828,3 +4828,543 @@ body[data-gao-page="index"] .gao_player.gao_player_floating {
   }
 }
 
+/* ========== 24. 扩展功能（评论 / 最近播放 / 深色主题 / 歌词逐行高亮） ==========
+ * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+ */
+
+/* ----- 24.1 主题切换浮动按钮（右下角圆形） ----- */
+.gao_theme_btn {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #3d3d46;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e6e6ee;
+  box-shadow: 0 6px 18px rgba(20, 20, 30, 0.18);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.gao_theme_btn:hover {
+  transform: translateY(-2px) rotate(10deg);
+}
+
+.gao_theme_btn .gao_iconfont {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* 深色状态下按钮展示日轮（CSS 绘制，复用已有 iconfont 类名结构，不新增字体） */
+.gao_theme_icon_sun {
+  font-size: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffe08a 0 55%, #ffab2e 100%);
+  box-shadow: 0 0 10px rgba(255, 175, 46, 0.85);
+}
+
+body[data-gao-theme="dark"] .gao_theme_btn {
+  background: #26262d;
+  border-color: #3a3a44;
+  color: #ffd76a;
+}
+
+/* ----- 24.2 歌曲评论区 ----- */
+.gao_comment_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gao_comment_item {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: var(--gao_white);
+  border-radius: var(--gao_radius);
+  box-shadow: var(--gao_shadow);
+}
+
+.gao_comment_avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eeeef3;
+}
+
+.gao_comment_body {
+  flex: 1;
+  min-width: 0;
+}
+
+.gao_comment_head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.gao_comment_name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gao_text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gao_comment_time {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--gao_text_light);
+}
+
+.gao_comment_text {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--gao_text_sub);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.gao_comment_del {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--gao_text_light);
+}
+
+.gao_comment_del:hover {
+  color: var(--gao_red);
+}
+
+.gao_comment_more {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px;
+  font-size: 13px;
+  color: var(--gao_red);
+  background: var(--gao_white);
+  border: 1px solid var(--gao_border);
+  border-radius: 20px;
+}
+
+.gao_comment_more:hover {
+  background: #fff2f2;
+}
+
+.gao_comment_more[hidden] {
+  display: none;
+}
+
+.gao_comment_editor {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--gao_white);
+  border-radius: var(--gao_radius);
+  box-shadow: var(--gao_shadow);
+}
+
+.gao_comment_input {
+  width: 100%;
+  min-height: 74px;
+  padding: 10px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--gao_text);
+  background: #f7f7fa;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.gao_comment_editor_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.gao_comment_meta {
+  font-size: 11.5px;
+  color: var(--gao_text_light);
+}
+
+.gao_comment_submit {
+  padding: 7px 18px;
+  font-size: 13px;
+  color: #ffffff;
+  background: var(--gao_red);
+  border-radius: 18px;
+}
+
+.gao_comment_submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gao_comment_login {
+  display: block;
+  margin-top: 14px;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--gao_red);
+  background: var(--gao_white);
+  border: 1px dashed var(--gao_border);
+  border-radius: var(--gao_radius);
+}
+
+/* ----- 24.3 个人中心「最近播放」4 列卡片 ----- */
+.gao_history_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.gao_history_card {
+  display: block;
+  padding: 8px;
+  background: var(--gao_white);
+  border-radius: var(--gao_radius);
+  box-shadow: var(--gao_shadow);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gao_history_card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gao_shadow_hover);
+}
+
+.gao_history_cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eeeef3;
+}
+
+.gao_history_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gao_history_name {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gao_text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_history_artist {
+  font-size: 11px;
+  color: var(--gao_text_light);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gao_history_play {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(194, 12, 12, 0.88);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.gao_history_card:hover .gao_history_play {
+  opacity: 1;
+}
+
+.gao_history_play .gao_iconfont {
+  font-size: 11px;
+  width: 11px;
+  height: 11px;
+}
+
+@media (max-width: 520px) {
+  .gao_history_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ----- 24.4 歌词逐行高亮 ----- */
+.gao_lyric_line {
+  padding: 1px 6px;
+  border-radius: 6px;
+  transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+}
+
+.gao_lyric_active {
+  color: var(--gao_red);
+  background: rgba(194, 12, 12, 0.08);
+  font-weight: 700;
+  transform: translateX(4px);
+}
+
+/* ----- 24.5 深色主题覆盖（body[data-gao-theme="dark"]） ----- */
+body[data-gao-theme="dark"] {
+  --gao_text: #e8e8ee;
+  --gao_text_sub: #b3b3bf;
+  --gao_text_light: #85858f;
+  --gao_border: #2c2c34;
+  --gao_bg: #131317;
+  --gao_white: #1d1d23;
+  --gao_shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  --gao_shadow_hover: 0 10px 26px rgba(0, 0, 0, 0.62);
+  color: var(--gao_text);
+  background: #0b0b0e;
+}
+
+body[data-gao-theme="dark"] .gao_app {
+  background: #131317;
+  box-shadow: none;
+}
+
+body[data-gao-theme="dark"] .gao_header {
+  color: var(--gao_text);
+  background: rgba(19, 19, 23, 0.94);
+  border-bottom-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_brand,
+body[data-gao-theme="dark"] .gao_section_title,
+body[data-gao-theme="dark"] .gao_song_title,
+body[data-gao-theme="dark"] .gao_playlist_name,
+body[data-gao-theme="dark"] .gao_detail_title,
+body[data-gao-theme="dark"] .gao_profile_name,
+body[data-gao-theme="dark"] .gao_pc_block_title,
+body[data-gao-theme="dark"] .gao_pc_row_name,
+body[data-gao-theme="dark"] .gao_pc_nav_item,
+body[data-gao-theme="dark"] .gao_pc_sub,
+body[data-gao-theme="dark"] .gao_pc_pl_title,
+body[data-gao-theme="dark"] .gao_pc_username {
+  color: #f2f2f6;
+}
+
+body[data-gao-theme="dark"] .gao_song_desc,
+body[data-gao-theme="dark"] .gao_playlist_meta,
+body[data-gao-theme="dark"] .gao_detail_artist,
+body[data-gao-theme="dark"] .gao_hint,
+body[data-gao-theme="dark"] .gao_profile_sub,
+body[data-gao-theme="dark"] .gao_ai_desc,
+body[data-gao-theme="dark"] .gao_pc_row_artist {
+  color: var(--gao_text_sub);
+}
+
+body[data-gao-theme="dark"] .gao_song_item,
+body[data-gao-theme="dark"] .gao_playlist_card,
+body[data-gao-theme="dark"] .gao_cell,
+body[data-gao-theme="dark"] .gao_profile_head,
+body[data-gao-theme="dark"] .gao_stat_item,
+body[data-gao-theme="dark"] .gao_ai_result {
+  background: #1d1d23;
+  border-color: #2c2c34;
+  color: var(--gao_text);
+  box-shadow: var(--gao_shadow);
+}
+
+body[data-gao-theme="dark"] .gao_search_top {
+  background: #131317;
+  border-bottom-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_tab_item,
+body[data-gao-theme="dark"] .gao_page_btn {
+  color: var(--gao_text_sub);
+  background: #1d1d23;
+  border-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_page_btn:disabled {
+  color: #5c5c66;
+}
+
+body[data-gao-theme="dark"] .gao_tab_item.gao_tab_item_active,
+body[data-gao-theme="dark"] .gao_page_btn.gao_page_btn_active {
+  color: #ffffff;
+  background: var(--gao_red);
+  border-color: var(--gao_red);
+}
+
+body[data-gao-theme="dark"] .gao_tabbar {
+  background: rgba(24, 24, 29, 0.97);
+  border-top-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_tab {
+  color: #8b8b96;
+}
+
+body[data-gao-theme="dark"] .gao_tab.gao_tab_active {
+  color: var(--gao_red_light);
+}
+
+body[data-gao-theme="dark"] .gao_footer {
+  color: #7c7c86;
+}
+
+body[data-gao-theme="dark"] .gao_player {
+  background: rgba(24, 24, 29, 0.97);
+  border-top-color: #2c2c34;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.4);
+}
+
+body[data-gao-theme="dark"] .gao_player_title {
+  color: #f0f0f4;
+}
+
+body[data-gao-theme="dark"] .gao_search_box {
+  background: #1d1d23;
+  border-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_search_entry {
+  color: var(--gao_text_sub);
+  background: #22222a;
+}
+
+body[data-gao-theme="dark"] .gao_search_entry:hover {
+  background: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_search_box input {
+  color: var(--gao_text);
+}
+
+body[data-gao-theme="dark"] .gao_chip,
+body[data-gao-theme="dark"] .gao_ai_input,
+body[data-gao-theme="dark"] .gao_ai_example,
+body[data-gao-theme="dark"] .gao_ai_tag {
+  color: var(--gao_text_sub);
+  background: #22222a;
+  border-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_detail_hero,
+body[data-gao-theme="dark"] .gao_detail_info,
+body[data-gao-theme="dark"] .gao_lyric {
+  background: #1a1a20;
+  color: #c9c9d4;
+}
+
+body[data-gao-theme="dark"] .gao_detail_bar {
+  color: var(--gao_text_sub);
+}
+
+body[data-gao-theme="dark"] .gao_lyric_active {
+  color: #ff7a7a;
+  background: rgba(255, 90, 90, 0.16);
+}
+
+body[data-gao-theme="dark"] .gao_comment_item,
+body[data-gao-theme="dark"] .gao_comment_editor,
+body[data-gao-theme="dark"] .gao_comment_more,
+body[data-gao-theme="dark"] .gao_comment_login {
+  background: #1d1d23;
+  border-color: #2c2c34;
+  color: var(--gao_text);
+}
+
+body[data-gao-theme="dark"] .gao_comment_input {
+  color: var(--gao_text);
+  background: #22222a;
+}
+
+body[data-gao-theme="dark"] .gao_history_card {
+  background: #1d1d23;
+}
+
+body[data-gao-theme="dark"] .gao_btn,
+body[data-gao-theme="dark"] .gao_btn_ghost,
+body[data-gao-theme="dark"] .gao_btn_gray {
+  color: var(--gao_text);
+  background: #22222a;
+  border-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_input,
+body[data-gao-theme="dark"] .gao_form input,
+body[data-gao-theme="dark"] .gao_form textarea {
+  color: var(--gao_text);
+  background: #22222a;
+  border-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_pc_home {
+  background: #101014;
+  color: #e8e8ee;
+}
+
+body[data-gao-theme="dark"] .gao_pc_topbar {
+  background: #17171c;
+  border-bottom-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_pc_sidebar {
+  background: #17171c;
+  border-right-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_pc_search {
+  background: #22222a;
+}
+
+body[data-gao-theme="dark"] .gao_pc_search_input {
+  color: #e8e8ee;
+}
+
+body[data-gao-theme="dark"] .gao_pc_daily_card,
+body[data-gao-theme="dark"] .gao_pc_row_tag,
+body[data-gao-theme="dark"] .gao_pc_playall {
+  color: #e8e8ee;
+  background: #22222a;
+  border-color: #2c2c34;
+}
+
+body[data-gao-theme="dark"] .gao_empty,
+body[data-gao-theme="dark"] .gao_pc_tip,
+body[data-gao-theme="dark"] .gao_loading {
+  color: #8b8b96;
+}
+
+body[data-gao-theme="dark"] .gao_toast {
+  color: #f0f0f4;
+  background: #2a2a32;
+}
+
+body[data-gao-theme="dark"] .gao_back_top {
+  color: #e8e8ee;
+  background: #26262d;
+  border-color: #3a3a44;
+}
+
+body[data-gao-theme="dark"] .gao_iconfont.gao_empty_icon {
+  color: #3a3a44;
+}
+
+

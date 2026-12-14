@@ -692,3 +692,81 @@ SELECT cover, COUNT(*) FROM gao_song GROUP BY cover;
 ```
 
 - 执行时间：2026-12-07
+
+## 2026-12-14（扩展功能：歌曲评论表 + 播放历史表）
+
+执行顺序：先建 `gao_comment`，再建 `gao_history`，然后插入测试数据（评论 16 条、播放历史 10 条）。
+同一份 SQL 已同步写入 `backend/sql/gao_init.sql`（在 gao_like 测试数据之后、校验 SELECT 之前），并补充了两张表的 DROP 语句，保证可完整重建。
+执行方式：Node + mysql2（`multipleStatements: true`），库名取 backend/.env 的 DB_NAME。
+
+```sql
+-- 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+SET NAMES utf8mb4;
+DROP TABLE IF EXISTS gao_history;
+DROP TABLE IF EXISTS gao_comment;
+
+-- 表 5：歌曲评论
+CREATE TABLE gao_comment (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  song_id INT NOT NULL COMMENT '歌曲 id',
+  user_id INT NOT NULL COMMENT '评论用户 id',
+  content VARCHAR(300) NOT NULL COMMENT '评论内容（1~300 字）',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '评论时间',
+  PRIMARY KEY (id),
+  KEY idx_song (song_id),
+  KEY idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='歌曲评论表';
+
+-- 表 6：播放历史（同一用户同一首歌只保留最近一次播放时间）
+CREATE TABLE gao_history (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  user_id INT NOT NULL COMMENT '用户 id',
+  song_id INT NOT NULL COMMENT '歌曲 id',
+  played_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '最近播放时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_user_song (user_id, song_id),
+  KEY idx_played (played_at),
+  KEY idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='播放历史表';
+
+-- 测试数据：评论 16 条（user_id 取 2~15，song_id 取 1~42）
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (1, 3, '副歌一响，整条通勤路都变成了电影里的长镜头。', DATE_SUB(NOW(), INTERVAL 8 MINUTE));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (1, 5, '林晚星的咬字太温柔了，像有人贴着耳朵说话。', DATE_SUB(NOW(), INTERVAL 26 MINUTE));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (1, 9, '单曲循环第三十遍，风好像真的把云层推开了。', DATE_SUB(NOW(), INTERVAL 55 MINUTE));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (1, 2, '跑步时随机到这首，配速都不知不觉快了一点。', DATE_SUB(NOW(), INTERVAL 2 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (1, 6, '副歌前那个停顿处理得真好，情绪攒得刚刚好。', DATE_SUB(NOW(), INTERVAL 4 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (1, 10, '循环了一整晚，睡前还在哼那句“如果你也听见”。', DATE_SUB(NOW(), INTERVAL 6 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (1, 14, '希望下次现场能听到这首，一定很好哭。', DATE_SUB(NOW(), INTERVAL 9 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (2, 4, '凌晨下班听这首，霓虹和耳机是同一种颜色。', DATE_SUB(NOW(), INTERVAL 3 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (2, 7, '鼓点很稳，写代码的时候当背景音刚刚好。', DATE_SUB(NOW(), INTERVAL 5 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (3, 11, '木吉他前奏一出来，就想起高中门口那条巷子。', DATE_SUB(NOW(), INTERVAL 7 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (5, 12, '电子音色铺得很满，戴上耳机有一点点失重感。', DATE_SUB(NOW(), INTERVAL 10 HOUR));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (7, 6, '古风编曲里那段笛子太漂亮，循环到停不下来。', DATE_SUB(NOW(), INTERVAL 1 DAY));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (10, 13, '备考期间一直在听这首，安静但一点都不催眠。', DATE_SUB(NOW(), INTERVAL 1 DAY));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (14, 8, '节奏一进来就想跟着晃，在地铁上差点跳起来。', DATE_SUB(NOW(), INTERVAL 2 DAY));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (16, 10, '歌词里的故事感很足，适合一个人慢慢听完。', DATE_SUB(NOW(), INTERVAL 3 DAY));
+INSERT INTO gao_comment (song_id, user_id, content, created_at) VALUES (20, 15, '现场版更炸，希望以后能抢到一次前排的票。', DATE_SUB(NOW(), INTERVAL 4 DAY));
+
+-- 测试数据：播放历史 10 条（user 2 八条、user 3 与 user 15 各一条）
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 1, DATE_SUB(NOW(), INTERVAL 5 MINUTE));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 3, DATE_SUB(NOW(), INTERVAL 40 MINUTE));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 5, DATE_SUB(NOW(), INTERVAL 2 HOUR));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 8, DATE_SUB(NOW(), INTERVAL 6 HOUR));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 12, DATE_SUB(NOW(), INTERVAL 1 DAY));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 16, DATE_SUB(NOW(), INTERVAL 2 DAY));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 21, DATE_SUB(NOW(), INTERVAL 3 DAY));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (2, 26, DATE_SUB(NOW(), INTERVAL 5 DAY));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (3, 4, DATE_SUB(NOW(), INTERVAL 30 MINUTE));
+INSERT INTO gao_history (user_id, song_id, played_at) VALUES (15, 30, DATE_SUB(NOW(), INTERVAL 1 HOUR));
+
+-- 校验：各表数据量
+SELECT 'gao_playlist' AS gaoTable, COUNT(*) AS gaoTotal FROM gao_playlist
+UNION ALL SELECT 'gao_song', COUNT(*) FROM gao_song
+UNION ALL SELECT 'gao_user', COUNT(*) FROM gao_user
+UNION ALL SELECT 'gao_like', COUNT(*) FROM gao_like
+UNION ALL SELECT 'gao_comment', COUNT(*) FROM gao_comment
+UNION ALL SELECT 'gao_history', COUNT(*) FROM gao_history;
+```
+
+执行结果：gao_comment 16 行、gao_history 11 行（10 条测试数据 + 1 条来自 `POST /api/history` 接口实测，songId=7）；接口删除测试用评论已同步补回，数据与脚本一致。
+- 执行时间：2026-12-14

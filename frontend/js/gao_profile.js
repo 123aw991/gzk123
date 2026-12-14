@@ -1,8 +1,7 @@
 /**
  * 文件名：gao_profile.js
- * 功能：个人中心数据加载、我的收藏、相似品味推荐、退出登录
- * 作者：高梓括 | 学号：24001011019 | 日期：2026-12-03
- * 大模型：DeepSeek-V4.1-Flash
+ * 功能：个人中心数据加载、我的收藏、相似品味推荐、最近播放、退出登录
+ * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
  */
 async function gaoLoadProfile() {
   const gaoHead = document.getElementById('gao_profile_head');
@@ -16,7 +15,8 @@ async function gaoLoadProfile() {
   gaoStorage.gaoSetUser(gaoUser);
   gaoHead.innerHTML = '' +
     '<div class="gao_profile_head gao_fade_up">' +
-    '  <img class="gao_avatar" src="' + gaoEscape(gaoUser.avatar) + '" alt="用户头像">' +
+    '  <img class="gao_avatar" src="' + gaoEscape(gaoUser.avatar) + '" alt="用户头像"' +
+    ' onerror="this.onerror=null;this.src=\'images/gao_avatar.webp\';">' +
     '  <div>' +
     '    <div class="gao_profile_name">' + gaoEscape(gaoUser.nickname) + '</div>' +
     '    <div class="gao_profile_sub">@' + gaoEscape(gaoUser.username) + ' · ' +
@@ -68,6 +68,41 @@ async function gaoLoadRecommend() {
   gaoBox.classList.add('gao_fade_up');
 }
 
+/* 最近播放：GET /api/history/mine，4 列卡片，点击卡片播放 */
+async function gaoLoadHistory() {
+  const gaoBox = document.getElementById('gao_recent_play');
+  if (!gaoBox) return;
+
+  const gaoResult = await gaoGet('/api/history/mine', { gaoSilent401: true });
+  if (gaoResult.code !== 0) {
+    gaoBox.innerHTML = gaoEmptyHTML(gaoResult.msg);
+    return;
+  }
+
+  const gaoListData = gaoResult.data.list || [];
+  document.getElementById('gao_recent_count').textContent = gaoListData.length + ' 条记录';
+  if (!gaoListData.length) {
+    gaoBox.innerHTML = gaoEmptyHTML('还没有播放记录');
+    return;
+  }
+
+  gaoBox.innerHTML = gaoListData.map((gaoItem) => (
+    '<div class="gao_history_card" data-gao-play="1"' +
+    ' data-gao-play-id="' + gaoItem.songId + '"' +
+    ' data-gao-play-title="' + gaoEscape(gaoItem.title) + '"' +
+    ' data-gao-play-artist="' + gaoEscape(gaoItem.artist) + '"' +
+    ' data-gao-play-cover="' + gaoEscape(gaoItem.cover || '') + '"' +
+    ' data-gao-play-genre="' + gaoEscape(gaoItem.genre || '') + '">' +
+    '  <div class="gao_history_cover">' +
+    '    <img src="' + gaoEscape(gaoItem.cover || 'images/gao_cover_pop.webp') + '" alt="' + gaoEscape(gaoItem.title) + '封面">' +
+    '    <span class="gao_history_play">' + gaoIcon('gao-icon-play') + '</span>' +
+    '  </div>' +
+    '  <div class="gao_history_name">' + gaoEscape(gaoItem.title) + '</div>' +
+    '  <div class="gao_history_artist">' + gaoEscape(gaoItem.artist) + '</div>' +
+    '</div>'
+  )).join('');
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   if (!gaoStorage.gaoGetToken()) {
     gaoToast('请先登录查看个人中心');
@@ -86,6 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   gaoLoadMyLikes();
   gaoLoadRecommend();
+  gaoLoadHistory();
 });
 
 document.addEventListener('click', (gaoEvent) => {

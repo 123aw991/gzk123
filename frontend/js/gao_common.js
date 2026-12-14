@@ -1,11 +1,16 @@
 /**
  * 文件名：gao_common.js
  * 功能：全站公共脚本（请求封装、token 登录态、图标雪碧图、滚动监听、提示与渲染工具）
- * 作者：高梓括 | 学号：24001011019 | 日期：2026-12-03
- * 大模型：DeepSeek-V4.1-Flash
+ *       2026-12-14 新增：深色主题切换、键盘快捷键、播放历史上报
+ * 姓名：高梓括 | 学号：24001011019 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
  */
 const gaoIsAdminPage = location.pathname.indexOf('/admin/') > -1;
 const gaoBase = gaoIsAdminPage ? '../' : '';
+
+/* 深色主题：脚本解析时立即应用，避免页面闪白 */
+const gaoThemeKey = 'gao_theme';
+const gaoThemeSaved = localStorage.getItem(gaoThemeKey);
+document.body.dataset.gaoTheme = gaoThemeSaved === 'dark' ? 'dark' : 'light';
 
 const gaoStorage = {
   gaoGetToken() {
@@ -82,6 +87,40 @@ const gaoGet = (gaoUrl, gaoOptions) => gaoRequest(gaoUrl, Object.assign({ gaoMet
 const gaoPost = (gaoUrl, gaoBody, gaoOptions) => gaoRequest(gaoUrl, Object.assign({ gaoMethod: 'POST', gaoBody: gaoBody }, gaoOptions));
 const gaoPut = (gaoUrl, gaoBody) => gaoRequest(gaoUrl, { gaoMethod: 'PUT', gaoBody: gaoBody });
 const gaoDel = (gaoUrl, gaoOptions) => gaoRequest(gaoUrl, Object.assign({ gaoMethod: 'DELETE' }, gaoOptions));
+
+/* ---------------- 深色 / 浅色主题 ---------------- */
+function gaoApplyTheme(gaoTheme) {
+  const gaoValue = gaoTheme === 'dark' ? 'dark' : 'light';
+  document.body.dataset.gaoTheme = gaoValue;
+  localStorage.setItem(gaoThemeKey, gaoValue);
+
+  const gaoBtn = document.querySelector('.gao_theme_btn');
+  const gaoBtnIcon = document.querySelector('.gao_theme_btn .gao_theme_icon');
+  if (gaoBtnIcon) {
+    gaoBtnIcon.className = 'gao_iconfont gao_iconfont_sparkle gao_theme_icon' +
+      (gaoValue === 'dark' ? ' gao_theme_icon_sun' : '');
+  }
+  if (gaoBtn) {
+    const gaoLabel = gaoValue === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+    gaoBtn.title = gaoLabel;
+    gaoBtn.setAttribute('aria-label', gaoLabel);
+  }
+  console.log('[gao theme] 当前主题：', gaoValue);
+}
+
+function gaoToggleTheme() {
+  gaoApplyTheme(document.body.dataset.gaoTheme === 'dark' ? 'light' : 'dark');
+}
+
+function gaoInitTheme() {
+  const gaoBtn = document.createElement('button');
+  gaoBtn.type = 'button';
+  gaoBtn.className = 'gao_theme_btn';
+  gaoBtn.innerHTML = '<i class="gao_iconfont gao_iconfont_sparkle gao_theme_icon" aria-hidden="true"></i>';
+  gaoBtn.addEventListener('click', gaoToggleTheme);
+  document.body.appendChild(gaoBtn);
+  gaoApplyTheme(document.body.dataset.gaoTheme);
+}
 
 /* ---------------- 工具函数 ---------------- */
 function gaoEscape(gaoText) {
@@ -241,6 +280,7 @@ function gaoPlayerPlay(gaoSong) {
   gaoPlayerState.gaoPlaying = true;
   gaoPlayerSave();
   gaoPlayerRender();
+  gaoHistoryReport(gaoSong);
   gaoToast('正在播放：' + gaoSong.title);
 }
 
@@ -249,6 +289,7 @@ function gaoPlayerSet(gaoSong) {
   gaoPlayerState.gaoSong = gaoSong;
   gaoPlayerSave();
   gaoPlayerRender();
+  gaoHistoryReport(gaoSong);
 }
 
 function gaoPlayerToggle() {
@@ -259,6 +300,99 @@ function gaoPlayerToggle() {
   gaoPlayerState.gaoPlaying = !gaoPlayerState.gaoPlaying;
   gaoPlayerSave();
   gaoPlayerRender();
+}
+
+/* ---------------- 播放历史上报（扩展功能二） ---------------- */
+let gaoHistoryLastId = 0;
+let gaoHistoryLastTime = 0;
+
+function gaoHistoryReport(gaoSong) {
+  if (!gaoSong || !gaoSong.id) return;
+  if (!gaoStorage.gaoGetToken()) return;
+
+  const gaoSongId = Number(gaoSong.id);
+  const gaoNow = Date.now();
+  /* 同一首歌 30 秒内只上报一次，避免频繁刷接口 */
+  if (gaoSongId === gaoHistoryLastId && gaoNow - gaoHistoryLastTime < 30000) return;
+  gaoHistoryLastId = gaoSongId;
+  gaoHistoryLastTime = gaoNow;
+
+  gaoPost('/api/history', { songId: gaoSongId }, { gaoSilent401: true })
+    .then((gaoResult) => {
+      if (gaoResult.code !== 0) console.error('[gao history] 播放记录上报失败：', gaoResult.msg);
+      else console.log('[gao history] 已记录播放：', gaoSongId, gaoSong.title);
+    })
+    .catch((gaoError) => console.error('[gao history] 播放记录上报异常：', gaoError));
+}
+
+/* ---------------- 键盘快捷键（空格 / ← / → / 斜杠） ---------------- */
+let gaoKeyQueue = null;
+
+function gaoKeyIsTyping(gaoEvent) {
+  const gaoEl = gaoEvent.target;
+  if (!gaoEl || !gaoEl.tagName) return false;
+  const gaoTag = gaoEl.tagName.toLowerCase();
+  return gaoTag === 'input' || gaoTag === 'textarea' || gaoTag === 'select' || gaoEl.isContentEditable === true;
+}
+
+async function gaoKeyStep(gaoDir) {
+  if (!gaoKeyQueue) {
+    const gaoResult = await gaoGet('/api/song/list?page=1&size=50', { gaoSilent401: true });
+    gaoKeyQueue = (gaoResult.code === 0 && gaoResult.data && gaoResult.data.list) ? gaoResult.data.list : [];
+  }
+  if (!gaoKeyQueue.length) {
+    gaoToast('暂无可播放歌曲');
+    return;
+  }
+  let gaoIndex = gaoPlayerState.gaoSong
+    ? gaoKeyQueue.findIndex((gaoItem) => String(gaoItem.id) === String(gaoPlayerState.gaoSong.id))
+    : -1;
+  if (gaoIndex < 0) gaoIndex = gaoDir > 0 ? -1 : 0;
+  const gaoNext = gaoKeyQueue[(gaoIndex + gaoDir + gaoKeyQueue.length) % gaoKeyQueue.length];
+  gaoPlayerPlay({
+    id: gaoNext.id,
+    title: gaoNext.title,
+    artist: gaoNext.artist,
+    cover: gaoNext.cover || gaoGenreCover[gaoNext.genre] || '',
+    genre: gaoNext.genre || ''
+  });
+}
+
+function gaoFocusSearch() {
+  const gaoInput = document.querySelector('.gao_pc_search_input, .gao_search_box input, input[type="search"]');
+  if (gaoInput) {
+    gaoInput.focus();
+    if (gaoInput.select) gaoInput.select();
+    return;
+  }
+  location.href = 'search.html';
+}
+
+function gaoInitShortcuts() {
+  document.addEventListener('keydown', (gaoEvent) => {
+    if (gaoEvent.ctrlKey || gaoEvent.altKey || gaoEvent.metaKey) return;
+    if (gaoKeyIsTyping(gaoEvent)) return;
+
+    if (gaoEvent.key === ' ' || gaoEvent.code === 'Space') {
+      gaoEvent.preventDefault();
+      gaoPlayerToggle();
+      return;
+    }
+    if (gaoEvent.key === 'ArrowLeft') {
+      gaoEvent.preventDefault();
+      gaoKeyStep(-1);
+      return;
+    }
+    if (gaoEvent.key === 'ArrowRight') {
+      gaoEvent.preventDefault();
+      gaoKeyStep(1);
+      return;
+    }
+    if (gaoEvent.key === '/') {
+      gaoEvent.preventDefault();
+      gaoFocusSearch();
+    }
+  });
 }
 
 /* 播放条内 canvas 波形：播放时律动，暂停时静止 */
@@ -387,4 +521,6 @@ document.addEventListener('DOMContentLoaded', () => {
   gaoInitTabs();
   gaoInitUserEntry();
   gaoInitPlayer();
+  gaoInitTheme();
+  gaoInitShortcuts();
 });
